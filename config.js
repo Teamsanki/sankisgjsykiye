@@ -2,9 +2,12 @@ window.SANKI_CONFIG={
   features:{journey:true,gallery:true,videoBackground:true},
 
   releases:[
-    {status:"upcoming",title:"SHIKAR HO GAYA",poster:"newsong",youtube:"",spotify:"",
-     desc:"A romantic track about unexpectedly falling for someone's eyes. Her surma-filled eyes leave me feeling as if I've been struck right through. A man who was never caught in a police net now finds himself trapped in the beauty of her hair. Sometimes, the most unexpected capture is love."},
+    {status:"upcoming",title:"NA/",poster:"NA/",youtube:"",spotify:"NA/",
+     desc:"New track Announcement Soon... Project is Under Processing....."},
 
+     {title:"SPELLBOUND",youtube:"https://youtu.be/SJbmLgU3VrE",spotify:"https://open.spotify.com/track/0EoPtYO0fwzYCzmPRdmWzg?si=c0d26682083f408b",
+     desc:"A romantic track about unexpectedly falling for someone's eyes. Her surma-filled eyes leave me feeling as if I've been struck right through. A man who was never caught in a police net now finds himself trapped in the beauty of her hair. Sometimes, the most unexpected capture is love."},
+    
     {title:"DUNGEON",youtube:"https://youtu.be/p0zYih3m69k",spotify:"https://open.spotify.com/track/4CI1Axdm1YeQ4CPhwAvJfG?si=51a4afd22ed14d38",
      desc:"A dark and fearless track built around the idea of an old prison where jealous rivals and haters are locked away. The message is clear: once they enter this dungeon, there is no way back."},
 
