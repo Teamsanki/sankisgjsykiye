@@ -1,0 +1,365 @@
+/* ============================================================
+   SANKI MUSIC — ANIMATION LAYER (shared by every page)
+   Slide-in heroes, marquee ticker, scroll reveals, hover shine,
+   button slide-fill, nav underline slide, video Ken Burns.
+   Loaded after css/style.css + page inline styles.
+   Progressive enhancement: content is visible without JS;
+   reveal-hidden states are only added by js/animations.js.
+   ============================================================ */
+
+:root{
+  --anim-red:#d82d32;
+  --anim-gold:#c9a56a;
+  --anim-ease:cubic-bezier(.2,.7,.2,1);
+}
+
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+::selection{background:var(--anim-red);color:#fff}
+
+/* Slim branded scrollbar */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#0b0c0c}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--anim-red),#7c171b);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#f03a40,var(--anim-red))}
+
+a:focus-visible,button:focus-visible{outline:2px solid var(--anim-gold);outline-offset:3px}
+
+/* ---------- Keyframes ---------- */
+@keyframes animSlideUp{
+  from{opacity:0;transform:translateY(56px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes animSlideLeft{
+  from{opacity:0;transform:translateX(-64px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes animSlideRight{
+  from{opacity:0;transform:translateX(64px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes animFadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes animHeaderDrop{
+  from{opacity:0;transform:translateY(-100%)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes animMarquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@keyframes animKenBurns{
+  from{transform:scale(1.04) translateX(0)}
+  to{transform:scale(1.14) translateX(-1.6%)}
+}
+@keyframes animGlowDrift{
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(-4%,3%) scale(1.12)}
+  100%{transform:translate(3%,-2%) scale(1.05)}
+}
+@keyframes animScrollHint{
+  0%,100%{transform:translateY(0);opacity:.65}
+  50%{transform:translateY(9px);opacity:1}
+}
+@keyframes animBarGrow{
+  from{transform:scaleX(0)}
+  to{transform:scaleX(1)}
+}
+@keyframes animGradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ---------- Page-load transition ---------- */
+main{animation:animSlideUp .85s var(--anim-ease) backwards}
+.footer{animation:animFadeIn 1.1s ease .25s both}
+.header{animation:animHeaderDrop .8s var(--anim-ease) backwards;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* ---------- Nav: underline slide + brand glow ---------- */
+.brand{transition:text-shadow .35s ease,transform .35s ease;display:inline-block}
+.brand:hover{text-shadow:0 0 18px rgba(216,45,50,.75);transform:translateY(-1px)}
+nav a{position:relative;padding:4px 0;transition:color .3s ease}
+nav a::after{
+  content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;
+  background:linear-gradient(90deg,var(--anim-red),var(--anim-gold));
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .45s var(--anim-ease);
+}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+
+/* ---------- Hero entrance: staggered slide-up ---------- */
+.hero .container>*,
+.ts-hero-content>*,
+.about-hero-content>*,
+.journey-hero-content>*,
+.coming>*{
+  animation:animSlideUp .95s var(--anim-ease) both;
+}
+.hero .container>*:nth-child(1),
+.ts-hero-content>*:nth-child(1),
+.about-hero-content>*:nth-child(1),
+.journey-hero-content>*:nth-child(1),
+.coming>*:nth-child(1){animation-delay:.10s}
+.hero .container>*:nth-child(2),
+.ts-hero-content>*:nth-child(2),
+.about-hero-content>*:nth-child(2),
+.journey-hero-content>*:nth-child(2),
+.coming>*:nth-child(2){animation-delay:.26s}
+.hero .container>*:nth-child(3),
+.ts-hero-content>*:nth-child(3),
+.about-hero-content>*:nth-child(3),
+.journey-hero-content>*:nth-child(3),
+.coming>*:nth-child(3){animation-delay:.44s}
+.hero .container>*:nth-child(4),
+.ts-hero-content>*:nth-child(4),
+.about-hero-content>*:nth-child(4),
+.journey-hero-content>*:nth-child(4),
+.coming>*:nth-child(4){animation-delay:.62s}
+.hero .container>*:nth-child(5),
+.ts-hero-content>*:nth-child(5),
+.about-hero-content>*:nth-child(5),
+.journey-hero-content>*:nth-child(5),
+.coming>*:nth-child(5){animation-delay:.78s}
+
+/* Headline second line slides in from the side */
+.display .outline,.ts-title span{
+  display:inline-block;
+  animation:animSlideLeft 1.05s var(--anim-ease) .42s both;
+}
+.ts-title span{display:block}
+
+/* Animated red-gold bar under big headlines */
+.display,.ts-title{position:relative}
+.display::after,.ts-title::after{
+  content:"";display:block;height:5px;width:min(220px,42vw);margin-top:18px;
+  background:linear-gradient(90deg,var(--anim-red),var(--anim-gold),var(--anim-red));
+  background-size:200% 100%;
+  transform-origin:left;
+  animation:animBarGrow 1s var(--anim-ease) .75s both,animGradientMove 5s ease 1.8s infinite;
+}
+
+/* Hero ambient glow that drifts (parallax feel, mouse vars from JS) */
+.hero,.ts-hero,.about-hero,.journey-hero{position:relative;overflow:hidden}
+.hero::before,.ts-hero::before,.about-hero::before,.journey-hero::before{
+  content:"";position:absolute;inset:-18%;pointer-events:none;
+  background:
+    radial-gradient(ellipse 46% 38% at calc(72% + var(--mx,0px)) calc(38% + var(--my,0px)),rgba(216,45,50,.30),transparent 65%),
+    radial-gradient(ellipse 34% 30% at calc(18% - var(--mx,0px)) calc(78% - var(--my,0px)),rgba(201,165,106,.16),transparent 65%);
+  animation:animGlowDrift 14s ease-in-out infinite alternate;
+}
+.hero .container,.ts-hero-content,.about-hero-content,.journey-hero-content{position:relative;z-index:1}
+
+/* Scroll hint bounce (homepage) */
+.ts-scroll{animation:animFadeIn 1s ease 1.1s both,animScrollHint 2.2s ease-in-out 2.2s infinite}
+
+/* ---------- Background video: slow Ken Burns slide/zoom ---------- */
+.cinematic-bg video.active,
+.video-background video.active{
+  animation:animKenBurns 20s ease-in-out infinite alternate;
+  will-change:transform;
+}
+
+/* ---------- Marquee ticker strip (inserted by JS after hero) ---------- */
+.anim-ticker{
+  position:relative;z-index:2;overflow:hidden;white-space:nowrap;
+  border-top:1px solid rgba(255,255,255,.14);
+  border-bottom:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(90deg,#16090a,#3d1113 45%,#16090a);
+  padding:13px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.anim-ticker-track{
+  display:inline-flex;width:max-content;
+  animation:animMarquee 26s linear infinite;
+}
+.anim-ticker:hover .anim-ticker-track{animation-play-state:paused}
+.anim-ticker-track span{
+  font:700 17px 'Barlow Condensed',sans-serif;
+  letter-spacing:.34em;text-transform:uppercase;color:#f4f2ed;
+  padding-right:14px;
+}
+.anim-ticker-track b{color:var(--anim-red);font-weight:700}
+.anim-ticker-track i{color:var(--anim-gold);font-style:normal}
+
+/* ---------- Scroll reveal (classes added by JS only) ---------- */
+.anim-reveal{
+  opacity:0;transform:translateY(54px);
+  transition:opacity .95s ease,transform .95s var(--anim-ease);
+  will-change:opacity,transform;
+}
+.anim-reveal.anim-from-left{transform:translateX(-64px)}
+.anim-reveal.anim-from-right{transform:translateX(64px)}
+.anim-reveal.anim-in{opacity:1;transform:translate(0,0)}
+.anim-reveal.anim-done{
+  transform:none;
+  transition:transform .4s var(--anim-ease),border-color .4s ease,box-shadow .4s ease,background-color .4s ease;
+  will-change:auto;
+}
+
+/* Heading accent bar grows when its block reveals */
+.section h2,.ts-heading,.about-heading,.journey-heading{position:relative}
+.section h2::after,.ts-heading::after,.about-heading::after,.journey-heading::after{
+  content:"";display:block;height:4px;width:96px;margin-top:14px;
+  background:linear-gradient(90deg,var(--anim-red),var(--anim-gold));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .9s var(--anim-ease) .25s;
+}
+.anim-in h2::after,.anim-in .ts-heading::after,.anim-in .about-heading::after,
+.anim-in .journey-heading::after,
+.ts-reveal.visible .ts-heading::after,
+h2.anim-in::after,.ts-heading.anim-in::after{
+  transform:scaleX(1);
+}
+/* If JS never runs, bars still show */
+html:not(.anim-js) .section h2::after,
+html:not(.anim-js) .ts-heading::after,
+html:not(.anim-js) .about-heading::after,
+html:not(.anim-js) .journey-heading::after{transform:scaleX(1)}
+
+/* Eyebrow / label slide accent */
+.eyebrow,.ts-eyebrow,.about-label,.journey-label{position:relative}
+
+/* ---------- Buttons: slide-fill hover ---------- */
+.btn,.ts-button{
+  position:relative;isolation:isolate;overflow:hidden;
+  transition:color .35s ease,border-color .35s ease,transform .35s ease,box-shadow .35s ease;
+}
+.btn::before,.ts-button::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,var(--anim-red),#a31d22);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .45s var(--anim-ease);
+}
+.btn:hover,.ts-button:hover{
+  background:transparent;color:#fff;border-color:var(--anim-red);
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(216,45,50,.35);
+}
+.btn:hover::before,.ts-button:hover::before{transform:scaleX(1);transform-origin:left}
+.btn.primary::before,.ts-button.primary::before{
+  background:linear-gradient(90deg,var(--anim-gold),#e6c98f);
+}
+.btn.primary:hover,.ts-button.primary:hover{
+  color:#141414;border-color:var(--anim-gold);
+  box-shadow:0 12px 30px rgba(201,165,106,.35);
+}
+.btn:active,.ts-button:active{transform:translateY(0) scale(.98)}
+
+/* ---------- Cards: lift + shine sweep ---------- */
+.card,.ts-release,.about-genre,.journey-card,.about-fact,.timeline-item,.ts-event{
+  position:relative;
+}
+.card,.ts-release,.about-genre,.journey-card{overflow:hidden}
+.card::after,.ts-release::after,.about-genre::after,.journey-card::after{
+  content:"";position:absolute;top:0;bottom:0;left:-80%;width:55%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.14),transparent);
+  transform:skewX(-18deg);pointer-events:none;
+  transition:left .8s var(--anim-ease);
+}
+.card:hover::after,.ts-release:hover::after,
+.about-genre:hover::after,.journey-card:hover::after{left:130%}
+.card:hover,.ts-release:hover,.about-genre:hover,.journey-card:hover{
+  transform:translateY(-9px);
+  border-color:rgba(216,45,50,.65);
+  box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 0 1px rgba(216,45,50,.18),0 14px 34px rgba(216,45,50,.16);
+}
+.card .cover{transition:transform .7s var(--anim-ease),letter-spacing .7s var(--anim-ease)}
+.card:hover .cover{transform:scale(1.04);letter-spacing:.06em}
+
+/* Timeline dots pulse on hover */
+.ts-event::before,.timeline-item::before{transition:box-shadow .35s ease,background-color .35s ease,transform .35s ease}
+.ts-event:hover::before,.timeline-item:hover::before{
+  background:var(--anim-red);transform:scale(1.35);
+  box-shadow:0 0 0 6px rgba(216,45,50,.22),0 0 18px rgba(216,45,50,.8);
+}
+.ts-event h3,.timeline-item h3{transition:color .3s ease,transform .35s var(--anim-ease)}
+.ts-event:hover h3,.timeline-item:hover h3{color:var(--anim-gold);transform:translateX(6px)}
+
+/* ---------- Music page posters / upcoming (previously unstyled) ---------- */
+.card img.poster{
+  display:block;width:calc(100% + 48px);height:220px;object-fit:cover;
+  margin:-24px -24px 20px;
+  transition:transform .8s var(--anim-ease),filter .8s ease;
+}
+.card:hover img.poster{transform:scale(1.07);filter:saturate(1.15)}
+.upcoming{
+  display:flex;gap:30px;align-items:center;
+  border:1px solid rgba(201,165,106,.4);
+  background:linear-gradient(135deg,rgba(216,45,50,.14),#101212 55%);
+  padding:28px;overflow:hidden;position:relative;
+}
+.upcoming img.poster{
+  width:210px;height:210px;object-fit:cover;flex:0 0 auto;
+  border:1px solid rgba(255,255,255,.18);
+  transition:transform .8s var(--anim-ease);
+}
+.upcoming:hover img.poster{transform:scale(1.05) rotate(-1deg)}
+.upcoming-info h2{margin:10px 0}
+.links .btn{margin-top:14px}
+
+/* ---------- Gallery: stronger zoom + caption slide ---------- */
+body .gallery-item img{transition:transform .9s var(--anim-ease),opacity .5s ease,filter .9s ease}
+body .gallery-item:hover img{transform:scale(1.13) rotate(.6deg);opacity:.92;filter:saturate(1.12)}
+body .gallery-caption{
+  transform:translateY(12px);opacity:.85;
+  transition:transform .55s var(--anim-ease),opacity .55s ease;
+}
+body .gallery-item:hover .gallery-caption{transform:translateY(0);opacity:1}
+body .gallery-item:hover{
+  border-color:rgba(216,45,50,.7);
+  box-shadow:0 20px 42px rgba(0,0,0,.6),0 12px 30px rgba(216,45,50,.18);
+}
+
+/* ---------- Notice / footer polish ---------- */
+.notice{
+  border-left:3px solid var(--anim-red);
+  background:linear-gradient(90deg,rgba(216,45,50,.10),#101212 45%);
+  transition:border-color .35s ease,transform .4s var(--anim-ease);
+}
+.notice:hover{border-left-color:var(--anim-gold);transform:translateX(5px)}
+.footer a{position:relative;transition:color .3s ease}
+.footer a:hover{color:var(--anim-gold)}
+
+/* ---------- Scroll progress bar (JS adds when page has none) ---------- */
+.anim-progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--anim-red),var(--anim-gold));
+  box-shadow:0 0 12px rgba(216,45,50,.7);
+  pointer-events:none;
+}
+
+/* ---------- Mobile / touch safety ---------- */
+@media(max-width:760px){
+  .anim-reveal.anim-from-left,.anim-reveal.anim-from-right{transform:translateY(44px)}
+  .anim-reveal.anim-in{transform:translate(0,0)}
+  .display::after,.ts-title::after{width:min(150px,38vw);height:4px}
+  .anim-ticker{padding:10px 0}
+  .anim-ticker-track span{font-size:14px;letter-spacing:.26em}
+  .anim-ticker-track{animation-duration:19s}
+  .upcoming{flex-direction:column;align-items:flex-start;padding:20px}
+  .upcoming img.poster{width:100%;height:230px}
+  .card img.poster{width:calc(100% + 36px);margin:-18px -18px 18px;height:200px}
+}
+@media(hover:none){
+  .card:hover,.ts-release:hover,.about-genre:hover,.journey-card:hover,
+  .btn:hover,.ts-button:hover{transform:none;box-shadow:none}
+  .card::after,.ts-release::after,.about-genre::after,.journey-card::after{display:none}
+}
+
+/* ---------- Reduced motion: everything settles, nothing hides ---------- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+  .anim-reveal{opacity:1!important;transform:none!important}
+  .anim-ticker-track{animation:none;transform:none}
+  .cinematic-bg video.active,.video-background video.active{animation:none}
+  .section h2::after,.ts-heading::after,.about-heading::after,.journey-heading::after{transform:scaleX(1)}
+}
