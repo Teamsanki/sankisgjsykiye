@@ -193,9 +193,13 @@
     /* Poster loader: .jpg -> .png -> text cover */
     document.querySelectorAll("img[data-poster]").forEach(img => {
       img.addEventListener("error", () => {
-        if (!img.dataset.tried) {
+        const step = Number(img.dataset.tried || 0);
+        if (step === 0) {
           img.dataset.tried = "1";
           img.src = img.dataset.poster + ".png";
+        } else if (step === 1) {
+          img.dataset.tried = "2";
+          img.src = img.dataset.poster + ".svg";
         } else {
           const cover = document.createElement("div");
           cover.className = "cover";
