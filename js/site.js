@@ -169,7 +169,7 @@
         <div class="upcoming">
           ${posterImg(r)}
           <div class="upcoming-info">
-            <div class="eyebrow">Upcoming · Coming Soon</div>
+            <div class="eyebrow">Upcoming Rap Song</div>
             <h2>${safe(r.title)}</h2>
             <p class="sub">${safe(r.desc)}</p>
             <div class="links">${linkButtons(r)}</div>
@@ -187,7 +187,7 @@
             <p>${safe(r.desc)}</p>
             <div class="links">${linkButtons(r)}</div>
           </article>`).join("")
-        : `<p class="sub">New music coming soon.</p>`;
+        : `<p class="sub">New music dropping any time.</p>`;
     }
 
     /* Poster loader: .jpg -> .png -> text cover */
