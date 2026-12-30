@@ -1,5 +1,5 @@
 /* ============================================================
-   SANKI MUSIC — ANIMATION LAYER (shared by every page)
+   TERA SANKI — ANIMATION LAYER (shared by every page)
    Marquee ticker, scroll-reveal slide/fade with stagger,
    hero mouse-glow parallax, scroll progress bar.
    Progressive enhancement: if this file fails to load,
@@ -33,7 +33,7 @@
     if (!hero && !main) return;
 
     const phrase =
-      "<span>TERA <b>SANKI</b> <i>✦</i> SANKI MUSIC <i>✦</i> " +
+      "<span>TERA <b>SANKI</b> <i>✦</i> " +
       "GURDASPUR · PUNJAB <i>✦</i> NO SHORTCUTS <i>✦</i></span>";
     const half = phrase.repeat(4);
 
