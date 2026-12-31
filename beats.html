@@ -1,3 +1,208 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanki Beats — Samples | Tera Sanki</title><meta name="description" content="Listen to 30-second Sanki Beats previews. Visit the official website to purchase."><link rel="icon" href="assets/icons/favicon.svg"><link rel="stylesheet" href="css/style.css"><script src="config.js" defer></script><script src="js/site.js" defer></script><link rel="stylesheet" href="css/animations.css">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanki Beats — Under Development | Tera Sanki</title>
+<meta name="description" content="Sanki Beats is under development. Our developers are on it — something big is being built.">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<script src="config.js" defer></script>
+<script src="js/site.js" defer></script>
+<link rel="stylesheet" href="css/animations.css">
 <script src="js/animations.js" defer></script>
-</head><body data-beats-page="true" data-deter-inspect="true"><header class="header"><a class="brand" href="index.html"><b>TERA</b> SANKI</a><nav><a href="index.html">Home</a><a href="music.html">Music</a><a href="videos.html">Videos</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="beats.html">Sanki Beats ↗</a></nav></header><main><section data-beats-content><section class="hero"><div class="container"><div class="eyebrow">A Tera Sanki initiative</div><h1 class="display">SANKI <span class="outline">BEATS</span></h1><h2 style="font:700 clamp(24px,4vw,42px) 'Barlow Condensed';color:var(--gold)">AFFORDABLE PRICE. PREMIUM QUALITY.</h2><p class="sub">Discover your next sound. Listen to selected 30-second previews. To purchase a beat, negotiate your offer or review the commercial licence, continue to our official Sanki Beats website.</p><a class="btn primary" data-official-link href="#">beats webpage is under development</a><a class="btn" data-agent-link href="#">AI SYSTEM IS UNDER DEVELOPMENT</a></div></section><section class="section"><div class="container"><div class="eyebrow">Listen before you buy</div><h2>BEAT SAMPLES</h2><div class="grid" data-sample-grid></div><div class="notice"><b style="color:#fff">Preview policy:</b> Samples on this artist page are for listening only. Each preview is limited to 30 seconds. Downloads and full-length files are not available here. Visit the official Sanki Beats website for purchasing, licence details and secure delivery.</div></div></section><section class="section" style="padding-top:0"><div class="container"><div class="eyebrow">Smart negotiations</div><h2>YOUR PRICE.<br>OUR AI AGENT.</h2><p class="sub">Like a beat but want a better price? Our AI bargaining assistant can negotiate in multiple languages within the discount limits set by the beat owner. It can make counter-offers and explain licence options. Final prices and purchases are confirmed securely on the official Sanki Beats website.</p><a class="btn primary" data-agent-link href="#">Start a conversation ↗</a></div></section></section><section class="coming hidden" data-beats-offline><div><div class="eyebrow">Tera Sanki / Beats</div><h1>COMING<br><span class="outline">SOON.</span></h1><p>Something is being prepared. Sanki Beats will be back shortly.</p><a class="btn" href="index.html">Back to Tera Sanki ↗</a></div></section></main><footer class="footer"><span>© 2026 TERA SANKI</span><span>Samples only · No downloads</span><a data-official-link href="#">Official Sanki Beats ↗</a></footer></body></html>
+<style>
+  .dev-scene-wrap{padding:70px 20px 30px;text-align:center}
+  .dev-scene{max-width:920px;margin:0 auto;background:linear-gradient(180deg,#141414,#0a0a0a);border:1px solid #2a2a2a;border-radius:24px;padding:26px 10px 6px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+  .dev-scene svg{width:100%;height:auto;display:block}
+  .under-dev{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:2px;font-size:clamp(44px,9vw,96px);line-height:.95;margin:34px 0 6px;color:#fff;text-transform:uppercase}
+  .under-dev span{color:transparent;-webkit-text-stroke:2px #e10600}
+  .dev-sub{color:#bdbdbd;font-size:clamp(15px,2.4vw,19px);margin:8px auto 0;max-width:560px}
+  .dev-progress{max-width:520px;height:14px;margin:28px auto 8px;background:#1c1c1c;border:1px solid #333;border-radius:99px;overflow:hidden}
+  .dev-progress i{display:block;height:100%;width:62%;border-radius:99px;background:repeating-linear-gradient(45deg,#e10600 0 16px,#ffcf3f 16px 32px);background-size:45px 100%;animation:devBar 1s linear infinite}
+  @keyframes devBar{to{background-position:45px 0}}
+  .dev-dots{color:#ffcf3f;font-weight:700;letter-spacing:3px}
+  .dev-dots i{font-style:normal;animation:devDot 1.2s infinite}
+  .dev-dots i:nth-child(2){animation-delay:.2s}.dev-dots i:nth-child(3){animation-delay:.4s}
+  @keyframes devDot{0%,60%,100%{opacity:.2}30%{opacity:1}}
+
+  /* --- scene animation --- */
+  .clerk-a{animation:walkA 9s ease-in-out infinite}
+  .clerk-b{animation:walkB 11s ease-in-out infinite}
+  @keyframes walkA{0%{transform:translateX(-150px)}38%{transform:translateX(118px)}55%{transform:translateX(118px)}92%,100%{transform:translateX(-150px)}}
+  @keyframes walkB{0%,12%{transform:translateX(170px)}48%{transform:translateX(-128px)}64%{transform:translateX(-128px)}98%,100%{transform:translateX(170px)}}
+  .bob{animation:bob .45s ease-in-out infinite alternate}
+  @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+  .leg-l{transform-origin:top center;transform-box:fill-box;animation:swing .45s ease-in-out infinite alternate}
+  .leg-r{transform-origin:top center;transform-box:fill-box;animation:swing .45s ease-in-out infinite alternate-reverse}
+  @keyframes swing{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
+  .dev-head{animation:headBob 1.6s ease-in-out infinite alternate;transform-origin:bottom center;transform-box:fill-box}
+  @keyframes headBob{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+  .arm-type{animation:typeArm .28s ease-in-out infinite alternate;transform-origin:left center;transform-box:fill-box}
+  .arm-type2{animation:typeArm .28s ease-in-out infinite alternate-reverse;transform-origin:left center;transform-box:fill-box}
+  @keyframes typeArm{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+  .code-line{animation:codeGrow 2.4s ease-in-out infinite alternate;transform-origin:left center;transform-box:fill-box}
+  .code-line:nth-child(2){animation-delay:.3s}.code-line:nth-child(3){animation-delay:.6s}
+  .code-line:nth-child(4){animation-delay:.9s}.code-line:nth-child(5){animation-delay:1.2s}
+  @keyframes codeGrow{from{transform:scaleX(.35);opacity:.55}to{transform:scaleX(1);opacity:1}}
+  .cursor-blink{animation:blink .8s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .gear{animation:spin 7s linear infinite;transform-origin:center;transform-box:fill-box}
+  .gear2{animation:spin 5s linear infinite reverse;transform-origin:center;transform-box:fill-box}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .paper{animation:paperFly 4.5s ease-in-out infinite}
+  .paper2{animation:paperFly 5.5s ease-in-out infinite;animation-delay:1.4s}
+  @keyframes paperFly{0%{transform:translate(0,0) rotate(0deg);opacity:0}15%{opacity:1}55%{transform:translate(-70px,-46px) rotate(-24deg);opacity:1}100%{transform:translate(-150px,-8px) rotate(18deg);opacity:0}}
+  .steam{animation:steam 2.2s ease-in-out infinite;opacity:.7}
+  @keyframes steam{0%{transform:translateY(0);opacity:0}35%{opacity:.8}100%{transform:translateY(-16px);opacity:0}}
+  .bulb{animation:bulbGlow 2s ease-in-out infinite alternate}
+  @keyframes bulbGlow{from{opacity:.45}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.dev-scene *,.dev-progress i,.dev-dots i{animation:none!important}}
+</style>
+</head>
+<body data-deter-inspect="true">
+<header class="header"><a class="brand" href="index.html"><b>TERA</b> SANKI</a><nav><a href="index.html">Home</a><a href="music.html">Music</a><a href="videos.html">Videos</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="beats.html">Sanki Beats ↗</a></nav></header>
+<main>
+  <section class="dev-scene-wrap">
+    <div class="eyebrow">Sanki Beats</div>
+    <div class="dev-scene" role="img" aria-label="Animation: developers coding at a desk while clerks bring them files">
+      <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+        <!-- wall gears -->
+        <g fill="#262626">
+          <path class="gear" d="M120 62 l7 14 15-4 -2 15 14 6 -10 12 8 13 -15 3 -1 15 -13-8 -12 9 -4-15 -15 1 3-15 -13-8 11-10 -6-14 15-2 4-14 11 10z"/>
+          <path class="gear2" d="M788 52 l6 11 12-3 -1 12 11 5 -8 10 6 10 -12 2 -1 12 -10-6 -9 7 -3-12 -12 1 2-12 -10-6 9-8 -5-11 12-2 3-11 9 8z"/>
+        </g>
+        <!-- idea bulb -->
+        <g class="bulb">
+          <circle cx="450" cy="52" r="17" fill="#ffcf3f"/>
+          <rect x="443" y="66" width="14" height="9" rx="2" fill="#888"/>
+          <g stroke="#ffcf3f" stroke-width="3" stroke-linecap="round">
+            <line x1="450" y1="22" x2="450" y2="30"/><line x1="420" y1="34" x2="426" y2="40"/>
+            <line x1="480" y1="34" x2="474" y2="40"/><line x1="414" y1="56" x2="422" y2="56"/>
+            <line x1="486" y1="56" x2="478" y2="56"/>
+          </g>
+        </g>
+        <!-- floor -->
+        <line x1="30" y1="368" x2="870" y2="368" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+        <line x1="90" y1="386" x2="810" y2="386" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- clerk A : walks in from left with files -->
+        <g class="clerk-a">
+          <g class="bob">
+            <circle cx="215" cy="196" r="21" fill="#f2c29b"/>
+            <path d="M194 192 a21 21 0 0 1 42 0 l0 -6 a21 15 0 0 0 -42 0z" fill="#222"/>
+            <rect x="193" y="217" width="44" height="66" rx="12" fill="#2f6fb2"/>
+            <rect x="207" y="217" width="16" height="66" fill="#fff" opacity=".85"/>
+            <path d="M215 224 l-6 10 6 26 6-26z" fill="#e10600"/>
+            <!-- arms holding file stack -->
+            <path d="M232 238 q26 8 34 24" stroke="#2f6fb2" stroke-width="13" fill="none" stroke-linecap="round"/>
+            <g>
+              <rect x="252" y="238" width="52" height="13" rx="3" fill="#ffcf3f"/>
+              <rect x="256" y="226" width="48" height="13" rx="3" fill="#f5f5f5"/>
+              <rect x="252" y="214" width="52" height="13" rx="3" fill="#e10600"/>
+              <rect x="260" y="218" width="26" height="4" fill="#fff" opacity=".8"/>
+            </g>
+            <g stroke="#26303a" stroke-width="14" stroke-linecap="round">
+              <line class="leg-l" x1="206" y1="280" x2="198" y2="338"/>
+              <line class="leg-r" x1="226" y1="280" x2="234" y2="338"/>
+            </g>
+            <ellipse cx="196" cy="348" rx="13" ry="6" fill="#111"/>
+            <ellipse cx="238" cy="348" rx="13" ry="6" fill="#111"/>
+          </g>
+        </g>
+
+        <!-- clerk B : walks in from right with files -->
+        <g class="clerk-b">
+          <g class="bob">
+            <circle cx="688" cy="196" r="21" fill="#c98a5e"/>
+            <path d="M667 192 a21 21 0 0 1 42 0 l0 -6 a21 15 0 0 0 -42 0z" fill="#111"/>
+            <rect x="666" y="217" width="44" height="66" rx="12" fill="#3d9970"/>
+            <rect x="680" y="217" width="16" height="66" fill="#fff" opacity=".85"/>
+            <path d="M688 224 l-6 10 6 26 6-26z" fill="#26303a"/>
+            <path d="M671 238 q-26 8 -34 24" stroke="#3d9970" stroke-width="13" fill="none" stroke-linecap="round"/>
+            <g>
+              <rect x="596" y="238" width="52" height="13" rx="3" fill="#f5f5f5"/>
+              <rect x="600" y="226" width="48" height="13" rx="3" fill="#2f6fb2"/>
+              <rect x="596" y="214" width="52" height="13" rx="3" fill="#ffcf3f"/>
+              <rect x="604" y="218" width="26" height="4" fill="#111" opacity=".55"/>
+            </g>
+            <g stroke="#26303a" stroke-width="14" stroke-linecap="round">
+              <line class="leg-l" x1="679" y1="280" x2="671" y2="338"/>
+              <line class="leg-r" x1="699" y1="280" x2="707" y2="338"/>
+            </g>
+            <ellipse cx="669" cy="348" rx="13" ry="6" fill="#111"/>
+            <ellipse cx="711" cy="348" rx="13" ry="6" fill="#111"/>
+          </g>
+        </g>
+
+        <!-- desk -->
+        <rect x="338" y="292" width="224" height="14" rx="5" fill="#4a3421"/>
+        <rect x="356" y="306" width="12" height="60" fill="#38261a"/>
+        <rect x="532" y="306" width="12" height="60" fill="#38261a"/>
+        <!-- file stacks on desk -->
+        <g>
+          <rect x="346" y="280" width="46" height="12" rx="3" fill="#e10600"/>
+          <rect x="350" y="269" width="42" height="12" rx="3" fill="#f5f5f5"/>
+          <rect x="346" y="258" width="46" height="12" rx="3" fill="#ffcf3f"/>
+          <rect x="508" y="280" width="46" height="12" rx="3" fill="#2f6fb2"/>
+          <rect x="512" y="269" width="42" height="12" rx="3" fill="#ffcf3f"/>
+        </g>
+        <!-- coffee -->
+        <g>
+          <path class="steam" d="M528 238 q4 -8 0 -15" stroke="#bbb" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="518" y="242" width="22" height="17" rx="3" fill="#e10600"/>
+          <path d="M540 246 q10 4 0 10" stroke="#e10600" stroke-width="4" fill="none"/>
+        </g>
+        <!-- flying papers -->
+        <g class="paper"><rect x="560" y="196" width="30" height="38" rx="3" fill="#f5f5f5"/><line x1="566" y1="206" x2="584" y2="206" stroke="#999" stroke-width="3"/><line x1="566" y1="214" x2="584" y2="214" stroke="#bbb" stroke-width="3"/></g>
+        <g class="paper2"><rect x="576" y="222" width="26" height="33" rx="3" fill="#ffe9a8"/><line x1="581" y1="231" x2="597" y2="231" stroke="#999" stroke-width="3"/></g>
+
+        <!-- monitor with code -->
+        <rect x="398" y="150" width="104" height="76" rx="8" fill="#0d1117" stroke="#3a3a3a" stroke-width="3"/>
+        <g>
+          <rect class="code-line" x="410" y="164" width="62" height="7" rx="3" fill="#e10600"/>
+          <rect class="code-line" x="420" y="178" width="52" height="7" rx="3" fill="#ffcf3f"/>
+          <rect class="code-line" x="420" y="192" width="66" height="7" rx="3" fill="#3d9970"/>
+          <rect class="code-line" x="410" y="206" width="44" height="7" rx="3" fill="#2f6fb2"/>
+          <rect class="cursor-blink" x="462" y="206" width="9" height="7" fill="#fff"/>
+        </g>
+        <rect x="442" y="226" width="16" height="18" fill="#3a3a3a"/>
+        <rect x="420" y="244" width="60" height="7" rx="3" fill="#3a3a3a"/>
+        <!-- keyboard -->
+        <rect x="408" y="276" width="84" height="13" rx="4" fill="#222" stroke="#3a3a3a"/>
+        <g fill="#555"><circle cx="422" cy="282" r="2.4"/><circle cx="436" cy="282" r="2.4"/><circle cx="450" cy="282" r="2.4"/><circle cx="464" cy="282" r="2.4"/><circle cx="478" cy="282" r="2.4"/></g>
+
+        <!-- developer -->
+        <g>
+          <rect x="424" y="252" width="52" height="44" rx="14" fill="#161616"/>
+          <path d="M424 262 a26 26 0 0 1 52 0 l0 34 -52 0z" fill="#e10600"/>
+          <g class="dev-head">
+            <circle cx="450" cy="128" r="24" fill="#f2c29b"/>
+            <path d="M426 124 a24 24 0 0 1 48 0 l0 -8 a24 17 0 0 0 -48 0z" fill="#1a1a1a"/>
+            <!-- headphones -->
+            <path d="M424 128 a26 26 0 0 1 52 0" stroke="#111" stroke-width="7" fill="none"/>
+            <rect x="417" y="122" width="13" height="24" rx="6" fill="#111"/>
+            <rect x="470" y="122" width="13" height="24" rx="6" fill="#111"/>
+            <circle cx="441" cy="130" r="3" fill="#222"/>
+            <circle cx="459" cy="130" r="3" fill="#222"/>
+            <path d="M441 143 q9 6 18 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- typing arms -->
+          <path class="arm-type" d="M430 252 q-16 22 -6 30" stroke="#e10600" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path class="arm-type2" d="M470 252 q16 22 6 30" stroke="#e10600" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <circle cx="424" cy="284" r="8" fill="#f2c29b"/>
+          <circle cx="476" cy="284" r="8" fill="#f2c29b"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1 class="under-dev">Under<br><span>Development</span></h1>
+    <p class="dev-sub">Sanki Beats ban raha hai — developers coding mein lage hain, clerks files le-le kar aa rahe hain. Kuch bada aa raha hai, bas thoda intezaar.</p>
+    <div class="dev-progress"><i></i></div>
+    <div class="dev-dots">KAAM CHAL RAHA HAI<i>.</i><i>.</i><i>.</i></div>
+    <p style="margin-top:30px"><a class="btn primary" href="music.html">Tab tak gaane suno ↗</a> <a class="btn" href="index.html">Back to Tera Sanki</a></p>
+  </section>
+</main>
+<footer class="footer"><span>© 2026 TERA SANKI</span><span>Gurdaspur, Punjab, India</span></footer>
+</body>
+</html>
