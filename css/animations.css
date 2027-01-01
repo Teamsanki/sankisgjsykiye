@@ -842,3 +842,8 @@ nav.drawer-nav.open a{transform:none;opacity:1}
 @media(max-width:900px){
   .lang-btn{top:12px!important;right:14px!important;left:auto!important;bottom:auto!important;z-index:121}
 }
+@media(max-width:900px){
+  .app-bottom-bar{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  .app-bottom-bar::-webkit-scrollbar{display:none}
+  .app-bottom-bar a{flex:0 0 64px}
+}

@@ -145,7 +145,11 @@ document.addEventListener("DOMContentLoaded", () => {
     ["music","Music","M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"],
     ["videos","Videos","M4 5h16v14H4zM10 9l5 3-5 3z"],
     ["beats","Beats","M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"],
-    ["news","News","M4 5h13v14H4zM17 8h3v11h-3M7 9h7M7 13h7"]];
+    ["news","News","M4 5h13v14H4zM17 8h3v11h-3M7 9h7M7 13h7"],
+    ["gallery","Gallery","M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01"],
+    ["lyrics","Lyrics","M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"],
+    ["about","About","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6"],
+    ["journey","Journey","M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11zM12 12h.01"]];
   bar.innerHTML = items.map(([slug,label,path]) =>
     `<a href="${slug}.html" class="${page===slug?"active":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg><span>${label}</span></a>`).join("");
   document.body.appendChild(bar);
