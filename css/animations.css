@@ -923,3 +923,5 @@ body.cursor-hover .sanki-cursor-ring{width:42px!important;height:42px!important}
 .sanki-cursor-ring{transition:width .2s,height .2s,border-color .2s,scale .28s cubic-bezier(.34,1.56,.64,1)}
 body.lens-big .sanki-cursor-ring{scale:1.45}
 body.lens-big.cursor-beat .sanki-cursor-ring{scale:1.62}
+body.lens-big .sanki-cursor-ring{scale:1.75}
+body.cursor-beat .sanki-cursor-ring{scale:1}

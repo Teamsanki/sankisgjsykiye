@@ -231,15 +231,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const p = max > 0 ? scrollY / max : 0;
     if (ring) ring.style.background = `conic-gradient(rgba(216,45,50,.35) ${p * 360}deg, transparent 0)`;
   }, {passive:true});
-  let pulse = null;
-  window.addEventListener("beat-play", e => {
-    clearInterval(pulse);
-    const ms = 60000 / (e.detail.bpm || 90);
-    const beat = () => { document.body.classList.add("cursor-beat");
-      setTimeout(() => document.body.classList.remove("cursor-beat"), Math.min(220, ms * .42)); };
-    beat(); pulse = setInterval(beat, ms);
-  });
-  window.addEventListener("beat-stop", () => clearInterval(pulse));
 });
 
 /* Liquid glass magnifier lens — poori site */
