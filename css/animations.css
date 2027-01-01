@@ -702,3 +702,5 @@ body.secure-page{user-select:none;-webkit-user-select:none;-webkit-touch-callout
 body.secure-page img,body.secure-page video{pointer-events:none;-webkit-user-drag:none}
 body.secure-blur main,body.secure-blur .bargain-chat{filter:blur(22px) brightness(.5);transition:filter .25s}
 @media print{body.secure-page{display:none!important}}
+.beat-art::after{content:"SANKI BEATS • PREVIEW";position:absolute;left:0;right:0;bottom:10px;text-align:center;
+  font-size:10px;letter-spacing:.34em;color:rgba(255,255,255,.55);pointer-events:none}

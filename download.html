@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your Download — Sanki Beats</title>
+<link rel="icon" href="assets/icons/favicon.svg"><link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css?v=20270101b"></head>
+<body><header class="header"><a class="brand" href="index.html"><b>TERA</b> SANKI</a></header>
+<main><section class="hero"><div class="container">
+<div class="eyebrow">Sanki Beats</div><h1 class="display">YOUR BEAT</h1>
+<p class="sub" id="dlMsg">Payment mil gaya bhai. Neeche se apni files download kar lo.</p>
+<p class="sub">Link band hone mein: <b id="dlTimer">10:00</b></p>
+<div id="dlBtns" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:26px"></div>
+</div></section></main>
+<script>
+const q=new URLSearchParams(location.search);
+const btns=document.getElementById("dlBtns");
+[["wav","Full WAV Download"],["stems","Stems ZIP Download"]].forEach(([k,label])=>{
+  const v=q.get(k); if(!v)return;
+  const a=document.createElement("a");a.className="btn";a.textContent=label;
+  a.href=decodeURIComponent(v);a.setAttribute("download","");btns.appendChild(a);
+});
+if(!btns.children.length)document.getElementById("dlMsg").textContent="Ye link pura nahi hai bhai. Sanki se naya link maang lo.";
+let left=600;const t=document.getElementById("dlTimer");
+setInterval(()=>{left--;if(left<=0){btns.innerHTML="";t.textContent="00:00";
+  document.getElementById("dlMsg").textContent="Link ka time khatm ho gaya. Sanki se naya link maang lo.";return;}
+  t.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");},1000);
+["contextmenu","selectstart","dragstart"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+</script></body></html>
