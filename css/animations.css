@@ -441,3 +441,23 @@ body{background:#050505}
   .hero{padding-top:150px}
   .ts-hero{padding-top:130px}
 }
+
+/* ---------- Trending sidebar list: logo upar, icon wali list neeche ---------- */
+.header nav a{display:flex;align-items:center;gap:13px;border-radius:13px;transition:background .25s,color .25s,transform .25s}
+.header nav a .nav-ic{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:15px;color:#e8e2d6}
+.header nav a:hover{background:rgba(216,45,50,.16);color:#fff;transform:translateX(4px)}
+.header nav a:hover .nav-ic{background:rgba(216,45,50,.85);color:#fff}
+.header nav a.active{background:linear-gradient(90deg,rgba(216,45,50,.9),rgba(201,165,106,.55));color:#fff;box-shadow:0 10px 26px rgba(216,45,50,.35)}
+.header nav a.active .nav-ic{background:rgba(0,0,0,.28);color:#fff;border-color:transparent}
+@media(min-width:901px){
+  .header{width:236px;padding:36px 22px;gap:38px}
+  .header .brand{font-size:30px;letter-spacing:.08em}
+  .header nav{gap:8px}
+  .header nav a{width:100%;padding:9px 12px;font-size:11.5px}
+  main,.footer{margin-left:236px}
+  .container{width:min(1080px,calc(100vw - 344px))}
+}
+@media(max-width:900px){
+  .header nav{gap:6px;padding-top:92px}
+  .header nav a{padding:10px 12px;border-bottom:none;font-size:14px}
+}
