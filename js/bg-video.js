@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     const navEl=header.querySelector("nav");
     if(navEl){["lyrics|Lyrics","news|News"].forEach(x=>{const [k,t]=x.split("|");
       if(!navEl.querySelector(`a[href="${k}.html"]`)){const a=document.createElement("a");a.href=k+".html";a.textContent=t;navEl.appendChild(a);}});}
-    if(navEl){navEl.classList.add("drawer-nav");document.body.appendChild(navEl);btn.classList.add("floating-toggle");document.body.appendChild(btn);}
+    if(navEl&&window.innerWidth<=900){navEl.classList.add("drawer-nav");document.body.appendChild(navEl);btn.classList.add("floating-toggle");document.body.appendChild(btn);}
     btn.addEventListener("click",()=>{btn.classList.toggle("open");
       if(navEl&&navEl.classList.contains("drawer-nav"))navEl.classList.toggle("open");
       else header.classList.toggle("nav-open");});
