@@ -1,1 +1,30 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://YOUR-DOMAIN.example/</loc></url><url><loc>https://YOUR-DOMAIN.example/beats.html</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://terasanki.xyz/</loc><changefreq>weekly</changefreq>
+</url>
+<url><loc>https://terasanki.xyz/music</loc><changefreq>weekly</changefreq>
+<image:image><image:loc>https://terasanki.xyz/assets/images/music/brutal.svg</image:loc><image:title>BRUTAL — Tera Sanki upcoming song</image:title></image:image>
+</url>
+<url><loc>https://terasanki.xyz/videos</loc><changefreq>weekly</changefreq>
+</url>
+<url><loc>https://terasanki.xyz/gallery</loc><changefreq>weekly</changefreq>
+<image:image><image:loc>https://terasanki.xyz/assets/images/gallery/6296503716609201498.jpg</image:loc><image:title>Tera Sanki</image:title></image:image>
+<image:image><image:loc>https://terasanki.xyz/assets/images/gallery/6296503716609201500.jpg</image:loc><image:title>Tera Sanki</image:title></image:image>
+<image:image><image:loc>https://terasanki.xyz/assets/images/gallery/6296503716609201501.jpg</image:loc><image:title>Tera Sanki</image:title></image:image>
+<image:image><image:loc>https://terasanki.xyz/assets/images/gallery/6296503716609201502.jpg</image:loc><image:title>Tera Sanki</image:title></image:image>
+</url>
+<url><loc>https://terasanki.xyz/about</loc><changefreq>weekly</changefreq>
+</url>
+<url><loc>https://terasanki.xyz/journey</loc><changefreq>weekly</changefreq>
+</url>
+<url><loc>https://terasanki.xyz/beats</loc><changefreq>weekly</changefreq>
+</url>
+<url><loc>https://terasanki.xyz/lyrics</loc><changefreq>weekly</changefreq>
+</url>
+<url><loc>https://terasanki.xyz/news</loc><changefreq>weekly</changefreq>
+</url>
+<url><loc>https://terasanki.xyz/contact</loc><changefreq>weekly</changefreq>
+</url>
+<url><loc>https://terasanki.xyz/label</loc><changefreq>weekly</changefreq>
+</url>
+</urlset>

@@ -95,3 +95,29 @@ document.addEventListener("DOMContentLoaded", () => {
     box.addEventListener("click", e => { if (e.target !== img) box.classList.remove("open"); });
   }
 });
+
+  /* ---------- NEWS: config se auto update ---------- */
+  if (page === "news" && window.SANKI_CONFIG) {
+    const cfg = window.SANKI_CONFIG, box = document.getElementById("newsFeed");
+    const items = [];
+    if (cfg.upcoming && cfg.upcoming.title) items.push({
+      tag: "Upcoming Song", title: cfg.upcoming.title + " — Dropping Any Time",
+      body: cfg.upcoming.description || (cfg.upcoming.title + " jald aa raha hai."),
+      img: cfg.upcoming.poster ? "assets/images/music/" + cfg.upcoming.poster + ".svg" : "",
+      link: cfg.upcoming.youtube || "music.html", cta: cfg.upcoming.youtube ? "YouTube par dekho" : "Music page par dekho"});
+    (cfg.releases || []).forEach(r => items.push({
+      tag: "Released", title: r.title + " — Out Now",
+      body: r.description || ("Tera Sanki ka gaana " + r.title + " ab sab jagah sun sakte ho."),
+      img: r.poster ? "assets/images/music/" + r.poster + ".svg" : "",
+      link: r.youtube || "music.html", cta: "Suno / Dekho"}));
+    box.innerHTML = items.map(n => `<article class="news-card">
+      ${n.img ? `<img src="${n.img}" alt="${esc(n.title)}" loading="lazy">` : ""}
+      <div><span class="news-tag">${esc(n.tag)}</span><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>
+      <a class="btn" href="${esc(n.link)}" ${String(n.link).startsWith("http") ? 'target="_blank"' : ""}>${esc(n.cta)}</a></div></article>`).join("");
+    const ld = document.createElement("script"); ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({"@context":"https://schema.org","@type":"ItemList",
+      "itemListElement": items.map((n,i)=>({"@type":"ListItem","position":i+1,
+        "item":{"@type":"NewsArticle","headline":n.title,"description":n.body,
+        "author":{"@type":"MusicGroup","name":"Tera Sanki"},"publisher":{"@type":"Organization","name":"Tera Sanki"}}}))});
+    document.head.appendChild(ld);
+  }

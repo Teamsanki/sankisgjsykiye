@@ -15,6 +15,8 @@ document.addEventListener("DOMContentLoaded",()=>{
     btn.innerHTML="<span></span><span></span><span></span>";
     header.appendChild(btn);
     const navEl=header.querySelector("nav");
+    if(navEl){["lyrics|Lyrics","news|News"].forEach(x=>{const [k,t]=x.split("|");
+      if(!navEl.querySelector(`a[href="${k}.html"]`)){const a=document.createElement("a");a.href=k+".html";a.textContent=t;navEl.appendChild(a);}});}
     if(navEl&&window.innerWidth<=900){navEl.classList.add("drawer-nav");document.body.appendChild(navEl);}
     btn.addEventListener("click",()=>{btn.classList.toggle("open");
       if(navEl&&navEl.classList.contains("drawer-nav"))navEl.classList.toggle("open");
@@ -28,6 +30,8 @@ document.addEventListener("DOMContentLoaded",()=>{
       journey:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
       beats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>',
       contact:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+      lyrics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/></svg>',
+      news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/></svg>',
       label:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 9-7 9-7-9z"/></svg>'};
     const here=(location.pathname.split("/").pop()||"index.html").replace(".html","");
     document.querySelectorAll(".header nav a, nav.drawer-nav a").forEach(a=>{
