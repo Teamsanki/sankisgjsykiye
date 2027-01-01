@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
     chat.classList.add("open");
     say("Bhai, " + title + (beat.price ? " ka price ₹" + beat.price + " hai." : " pasand aaya?") + " Full WAV + stems payment ke baad milenge. Bol, kya soch raha hai?");
   };
-  document.querySelectorAll(".beat-bargain").forEach(b => b.addEventListener("click", () => openChat(b.dataset.title, b.dataset.price)));
+  document.addEventListener("click", e => { const b = e.target.closest(".beat-bargain"); if (b) openChat(b.dataset.title, b.dataset.price); });
   chat.querySelector(".bc-close").addEventListener("click", () => chat.classList.remove("open"));
   chat.querySelectorAll(".bc-quick button").forEach(b => b.addEventListener("click", () => {
     say(b.textContent, true); round++;
