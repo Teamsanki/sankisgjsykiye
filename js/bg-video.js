@@ -14,7 +14,11 @@ document.addEventListener("DOMContentLoaded",()=>{
     btn.className="nav-toggle";btn.setAttribute("aria-label","Menu");
     btn.innerHTML="<span></span><span></span><span></span>";
     header.appendChild(btn);
-    btn.addEventListener("click",()=>{header.classList.toggle("nav-open");btn.classList.toggle("open");});
+    const navEl=header.querySelector("nav");
+    if(navEl&&window.innerWidth<=900){navEl.classList.add("drawer-nav");document.body.appendChild(navEl);}
+    btn.addEventListener("click",()=>{btn.classList.toggle("open");
+      if(navEl&&navEl.classList.contains("drawer-nav"))navEl.classList.toggle("open");
+      else header.classList.toggle("nav-open");});
     const icons={
       index:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
       music:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
