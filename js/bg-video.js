@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
   if (window.innerWidth <= 900 || !window.matchMedia("(pointer:fine)").matches) return;
   const cur = document.querySelector(".sanki-cursor");
-  if (cur) cur.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#ffcf3f" stroke-width="1.4" opacity=".55"/><path d="M10 16V7l7-1.4V14" stroke="#ffcf3f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="2.4" fill="#d82d32"/><circle cx="14.6" cy="14" r="2.4" fill="#d82d32"/><text x="12" y="21.5" text-anchor="middle" font-size="3.4" font-weight="800" fill="#fff" letter-spacing=".6">SANKI</text></svg>';
+  if (cur) cur.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.5 19z" fill="#111" stroke="#ffcf3f" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.6" cy="9.2" r="1.7" fill="#d82d32"/></svg>';
   let last = 0;
   document.addEventListener("mousemove", e => {
     const now = Date.now(); if (now - last < 90) return; last = now;
@@ -235,8 +235,9 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("beat-play", e => {
     clearInterval(pulse);
     const ms = 60000 / (e.detail.bpm || 90);
-    pulse = setInterval(() => { document.body.classList.add("cursor-beat");
-      setTimeout(() => document.body.classList.remove("cursor-beat"), 130); }, ms);
+    const beat = () => { document.body.classList.add("cursor-beat");
+      setTimeout(() => document.body.classList.remove("cursor-beat"), Math.min(220, ms * .42)); };
+    beat(); pulse = setInterval(beat, ms);
   });
   window.addEventListener("beat-stop", () => clearInterval(pulse));
 });
