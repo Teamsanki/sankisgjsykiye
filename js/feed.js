@@ -96,7 +96,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-  /* ---------- NEWS: config se auto update ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   if (page === "news" && window.SANKI_CONFIG) {
     const cfg = window.SANKI_CONFIG, box = document.getElementById("newsFeed");
     const items = [];
@@ -122,3 +124,4 @@ document.addEventListener("DOMContentLoaded", () => {
         "author":{"@type":"MusicGroup","name":"Tera Sanki"},"publisher":{"@type":"Organization","name":"Tera Sanki"}}}))});
     document.head.appendChild(ld);
   }
+});
