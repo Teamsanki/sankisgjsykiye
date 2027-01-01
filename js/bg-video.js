@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.body.append(cur, ring);
   let x = -100, y = -100, rx = -100, ry = -100;
   document.addEventListener("mousemove", e => { x = e.clientX; y = e.clientY;
-    cur.style.transform = `translate(${x - 4}px,${y - 4}px)`; });
+    cur.style.transform = `translate(${x - 4}px,${y - 4}px)`; ring.style.transform = `translate(${x - 21}px,${y - 21}px)`; });
   (function loop(){ rx = x; ry = y;
     ring.style.transform = `translate(${rx - 21}px,${ry - 21}px)`; requestAnimationFrame(loop); })();
   document.querySelectorAll("a,button,.yt-thumb,.beat-play").forEach(el => {
