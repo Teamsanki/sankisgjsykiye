@@ -8,9 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (upSong) items.push({
       tag: "Upcoming Song", date: "Official Announcement",
       title: upSong.title + " — Dropping Any Time",
-      body: (upSong.desc || upSong.description || "") + "\n\nIndian rapper Tera Sanki ka agla gaana " + upSong.title + " jald aa raha hai. Release ki khabar sabse pehle yahi milegi.",
+      body: (upSong.desc || upSong.description || "") + "\n\nThe next song by Indian rapper Tera Sanki, " + upSong.title + " is coming soon. The release news will appear here first.",
       img: upSong.poster ? "assets/images/music/" + upSong.poster + ".svg" : "",
-      link: upSong.youtube || "music.html", cta: upSong.youtube ? "YouTube par dekho" : "Music page par dekho"});
+      link: upSong.youtube || "music.html", cta: upSong.youtube ? "Watch on YouTube" : "View on Music page"});
     (cfg.news || []).forEach(n => items.push({
       tag: n.tag || "News", date: n.date || "", title: n.title || "",
       body: n.body || "", img: n.img || "", link: n.link || "", cta: n.cta || "Aur padho"}));

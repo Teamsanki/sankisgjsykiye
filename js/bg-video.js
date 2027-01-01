@@ -70,3 +70,57 @@ document.addEventListener("DOMContentLoaded",()=>{
   };
   setTimeout(tick,120);
 });
+
+/* ---------- Language switch: English / Hindi / Punjabi ---------- */
+document.addEventListener("DOMContentLoaded",()=>{
+  const DICT={
+   "Home":["होम","ਹੋਮ"],"Music":["संगीत","ਸੰਗੀਤ"],"Videos":["वीडियो","ਵੀਡੀਓ"],"Gallery":["गैलरी","ਗੈਲਰੀ"],
+   "About":["परिचय","ਬਾਰੇ"],"Journey":["सफर","ਸਫ਼ਰ"],"Sanki Beats":["सांकी बीट्स","ਸਾਂਕੀ ਬੀਟਸ"],
+   "Lyrics":["गीत के बोल","ਗੀਤ ਦੇ ਬੋਲ"],"News":["खबरें","ਖ਼ਬਰਾਂ"],"Contact":["संपर्क","ਸੰਪਰਕ"],"Label":["लेबल","ਲੇਬਲ"],
+   "MUSIC":["संगीत","ਸੰਗੀਤ"],"VIDEOS":["वीडियो","ਵੀਡੀਓ"],"GALLERY":["गैलरी","ਗੈਲਰੀ"],"LYRICS":["गीत के बोल","ਗੀਤ ਦੇ ਬੋਲ"],
+   "NEWS":["खबरें","ਖ਼ਬਰਾਂ"],"ABOUT":["परिचय","ਬਾਰੇ"],"THE JOURNEY":["सफर","ਸਫ਼ਰ"],
+   "Official releases and discography.":["आधिकारिक गाने और पूरी सूची।","ਅਧਿਕਾਰਕ ਗਾਣੇ ਅਤੇ ਪੂਰੀ ਸੂਚੀ।"],
+   "Official videos, visuals aur behind-the-scenes — sab ek feed mein.":["आधिकारिक वीडियो और पर्दे के पीछे की झलक — सब एक फीड में।","ਅਧਿਕਾਰਕ ਵੀਡੀਓ ਅਤੇ ਪਰਦੇ ਪਿੱਛੇ ਦੀ ਝਲਕ — ਸਭ ਇੱਕ ਫੀਡ ਵਿੱਚ।"],
+   "Artist portraits and behind-the-scenes moments.":["कलाकार की तस्वीरें और पर्दे के पीछे के पल।","ਕਲਾਕਾਰ ਦੀਆਂ ਤਸਵੀਰਾਂ ਅਤੇ ਪਰਦੇ ਪਿੱਛੇ ਦੇ ਪਲ।"],
+   "Lyrics of every song, right here.":["हर गाने के बोल, यहीं।","ਹਰ ਗਾਣੇ ਦੇ ਬੋਲ, ਇੱਥੇ ਹੀ।"],
+   "New songs, upcoming releases and official updates — here first.":["नए गाने, आने वाले गाने और आधिकारिक खबरें — सबसे पहले यहाँ।","ਨਵੇਂ ਗਾਣੇ, ਆਉਣ ਵਾਲੇ ਗਾਣੇ ਅਤੇ ਅਧਿਕਾਰਕ ਖ਼ਬਰਾਂ — ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਇੱਥੇ।"],
+   "UNDER DEVELOPMENT":["बन रहा है","ਬਣ ਰਿਹਾ ਹੈ"],
+   "The lyrics section is being built. Lyrics of BRUTAL and other songs will arrive here soon.":["बोल वाला हिस्सा बन रहा है। BRUTAL और बाकी गानों के बोल जल्द यहाँ आएंगे।","ਬੋਲਾਂ ਵਾਲਾ ਹਿੱਸਾ ਬਣ ਰਿਹਾ ਹੈ। BRUTAL ਅਤੇ ਬਾਕੀ ਗਾਣਿਆਂ ਦੇ ਬੋਲ ਜਲਦੀ ਇੱਥੇ ਆਉਣਗੇ।"],
+   "Listen to Music":["संगीत सुनो","ਸੰਗੀਤ ਸੁਣੋ"],"Explore Music":["संगीत देखो","ਸੰਗੀਤ ਵੇਖੋ"],
+   "My Journey":["मेरा सफर","ਮੇਰਾ ਸਫ਼ਰ"],"Listen Now":["अभी सुनो","ਹੁਣੇ ਸੁਣੋ"],
+   "Upcoming Rap Song":["आने वाला रैप गाना","ਆਉਣ ਵਾਲਾ ਰੈਪ ਗਾਣਾ"],"Upcoming Song":["आने वाला गाना","ਆਉਣ ਵਾਲਾ ਗਾਣਾ"],
+   "Official Announcement":["आधिकारिक घोषणा","ਅਧਿਕਾਰਕ ਐਲਾਨ"],"Official Video":["आधिकारिक वीडियो","ਅਧਿਕਾਰਕ ਵੀਡੀਓ"],
+   "All":["सभी","ਸਾਰੇ"],"Preview":["झलक","ਝਲਕ"],"YouTube":["यूट्यूब","ਯੂਟਿਊਬ"],
+   "Discography":["गानों की सूची","ਗਾਣਿਆਂ ਦੀ ਸੂਚੀ"],"RELEASES":["गाने","ਗਾਣੇ"],
+   "Gurdaspur, Punjab, India":["गुरदासपुर, पंजाब, भारत","ਗੁਰਦਾਸਪੁਰ, ਪੰਜਾਬ, ਭਾਰਤ"],
+   "Watch on YouTube":["यूट्यूब पर देखो","ਯੂਟਿਊਬ 'ਤੇ ਵੇਖੋ"],"View on Music page":["संगीत पेज पर देखो","ਸੰਗੀਤ ਪੇਜ 'ਤੇ ਵੇਖੋ"],
+   "BEAT FEED":["बीट फीड","ਬੀਟ ਫੀਡ"],"30 sec preview":["30 सेकंड झलक","30 ਸੈਕਿੰਡ ਝਲਕ"]
+  };
+  const orig=new WeakMap();
+  function apply(lang){
+    const idx=lang==="hi"?0:lang==="pa"?1:-1;
+    document.querySelectorAll("body *:not(script):not(style)").forEach(el=>{
+      if(el.children.length)return;
+      const t=el.textContent.trim(); if(!t)return;
+      if(!orig.has(el))orig.set(el,t);
+      const o=orig.get(el);
+      el.textContent=(idx>=0&&DICT[o])?DICT[o][idx]:o;
+    });
+    document.documentElement.lang=lang;
+    localStorage.setItem("ts-lang",lang);
+    btn.querySelector("b").textContent=lang==="hi"?"हिं":lang==="pa"?"ਪੰ":"EN";
+  }
+  const btn=document.createElement("button");btn.className="lang-btn";
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><b>EN</b>';
+  btn.setAttribute("aria-label","Language");
+  document.body.appendChild(btn);
+  const menu=document.createElement("div");menu.className="lang-menu";
+  menu.innerHTML='<button data-l="en">English</button><button data-l="hi">हिन्दी</button><button data-l="pa">ਪੰਜਾਬੀ</button>';
+  document.body.appendChild(menu);
+  btn.addEventListener("click",()=>menu.classList.toggle("open"));
+  menu.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{apply(b.dataset.l);menu.classList.remove("open");}));
+  const saved=localStorage.getItem("ts-lang")||"en";
+  if(saved!=="en")setTimeout(()=>apply(saved),350);
+  new MutationObserver(()=>{const l=localStorage.getItem("ts-lang");if(l&&l!=="en")apply(l);})
+    .observe(document.body,{childList:true,subtree:true});
+});
