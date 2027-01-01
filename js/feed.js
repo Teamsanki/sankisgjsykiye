@@ -39,9 +39,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const items = window.SANKI_CONFIG.lyrics || [];
     const box = document.getElementById("lyricsFeed");
     if (!items.length) {
-      box.innerHTML = `<div style="text-align:center;padding:30px 0">
-        <div style="font-family:'Barlow Condensed';font-weight:800;font-size:clamp(42px,8vw,88px);letter-spacing:2px">UNDER <span style="color:transparent;-webkit-text-stroke:2px #e10600">DEVELOPMENT</span></div>
-        <p class="sub" style="margin:14px auto;max-width:560px">Lyrics are being added. BRUTAL and other song lyrics will appear here soon.</p></div>`;
+      const songs=(window.SANKI_CONFIG.releases||[]);
+      box.innerHTML = songs.map(n=>`<article class="news-article"><span class="news-tag">${n.status==="upcoming"?"Upcoming Song":"Song"}</span>
+        <h2>${esc(n.title)} Lyrics</h2><p class="news-byline">Tera Sanki • Official Lyrics</p>
+        <p class="sub">Lyrics jald yahan aayenge.</p></article>`).join("");
       return;
     }
     box.innerHTML = items.map(n => `<article class="news-article lyrics-article">

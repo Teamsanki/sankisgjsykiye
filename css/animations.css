@@ -731,3 +731,5 @@ body.secure-blur main,body.secure-blur .bargain-chat{filter:blur(22px) brightnes
 /* Drawer buttons right se left ki taraf khulte hue */
 nav.drawer-nav a{transform:translateX(70px);opacity:0}
 nav.drawer-nav.open a{transform:none;opacity:1}
+.header{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(12,12,16,.30))!important;
+  backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%)}
