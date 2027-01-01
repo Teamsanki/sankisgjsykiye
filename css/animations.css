@@ -461,3 +461,11 @@ body{background:#050505}
   .header nav{gap:6px;padding-top:92px}
   .header nav a{padding:10px 12px;border-bottom:none;font-size:14px}
 }
+
+/* ---------- Mobile drawer pura khule, saari list dikhe ---------- */
+@media(max-width:900px){
+  .header nav{height:100dvh;max-height:100dvh;overflow-y:auto;background:#0a0a0a;align-content:flex-start}
+  .header nav a{flex:0 0 auto;color:#f2efe8;min-height:54px}
+  .header .brand{position:relative;z-index:66}
+  .nav-toggle{position:relative;z-index:70;background:rgba(5,5,5,.6)}
+}
