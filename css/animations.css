@@ -481,3 +481,11 @@ body{background:#050505}
   .header nav{background:rgba(12,12,14,.42);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border-left:1px solid rgba(255,255,255,.22);box-shadow:inset 1px 0 0 rgba(255,255,255,.18),-30px 0 60px rgba(0,0,0,.45)}
   .header nav a .nav-ic{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.20)}
 }
+
+/* ---------- Mobile: video upar poori landscape dikhe ---------- */
+@media(max-width:900px){
+  .cinematic-bg video:not(.bg-blur){top:66px;bottom:auto;height:56.25vw;object-fit:contain}
+  .cinematic-bg video.bg-blur{top:0;height:100%}
+  .ts-hero{padding-top:calc(56.25vw + 120px)}
+  .hero{padding-top:calc(56.25vw + 116px)}
+}
