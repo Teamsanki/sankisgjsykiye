@@ -967,3 +967,5 @@ main .glass-btn{margin:6px 8px 6px 0}
   text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .gal-show::after{content:"";position:absolute;inset:auto 0 0;height:38%;z-index:2;
   background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.cine-section{display:none!important}
+.gal-show{aspect-ratio:16/9;height:auto;max-height:72vh}
