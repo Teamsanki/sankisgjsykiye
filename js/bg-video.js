@@ -134,3 +134,18 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(saved!=="en")setTimeout(()=>apply(saved),350);
   [600,1400].forEach(ms=>setTimeout(()=>{const l=localStorage.getItem("ts-lang");if(l&&l!=="en")apply(l);},ms));
 });
+
+/* Homepage bottom app bar */
+document.addEventListener("DOMContentLoaded", () => {
+  const page = (location.pathname.split("/").pop() || "index").replace(".html", "");
+  if (page !== "index" && page !== "") return;
+  const bar = document.createElement("nav"); bar.className = "app-bottom-bar";
+  const items = [["index.html","Home","M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"],
+    ["music.html","Music","M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"],
+    ["videos.html","Videos","M4 5h16v14H4zM10 9l5 3-5 3z"],
+    ["beats.html","Beats","M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"],
+    ["news.html","News","M4 5h13v14H4zM17 8h3v11h-3M7 9h7M7 13h7"]];
+  bar.innerHTML = items.map(([href,label,path],i) =>
+    `<a href="${href}" class="${i===0?"active":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg><span>${label}</span></a>`).join("");
+  document.body.appendChild(bar);
+});

@@ -794,3 +794,13 @@ nav.drawer-nav.open a{transform:none;opacity:1}
 .yt-avatar-img{width:42px;height:42px;flex:0 0 42px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.65)}
 .preview-banner{margin:0 0 26px;padding:16px 20px;border-radius:16px;text-align:center;font-weight:700;letter-spacing:.06em;
   background:linear-gradient(120deg,rgba(216,45,50,.28),rgba(255,207,63,.20));border:1px solid rgba(255,207,63,.55);color:#ffe9a8}
+.app-bottom-bar{position:fixed;left:14px;right:14px;bottom:14px;z-index:115;display:flex;justify-content:space-around;
+  padding:10px 8px calc(10px + env(safe-area-inset-bottom));border-radius:28px;
+  background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(12,12,16,.38));
+  backdrop-filter:blur(20px) saturate(175%);-webkit-backdrop-filter:blur(20px) saturate(175%);
+  border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 24px 50px rgba(0,0,0,.5)}
+.app-bottom-bar a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#e8e8e8;text-decoration:none;
+  font-size:11px;letter-spacing:.08em;padding:6px 14px;border-radius:18px}
+.app-bottom-bar a svg{width:23px;height:23px}
+.app-bottom-bar a.active{background:linear-gradient(120deg,rgba(255,90,90,.8),rgba(216,45,50,.55) 55%,rgba(255,190,110,.65));color:#fff}
+@media(min-width:901px){.app-bottom-bar{left:50%;right:auto;transform:translateX(-50%);width:560px}}
