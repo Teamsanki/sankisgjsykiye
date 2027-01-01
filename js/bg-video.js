@@ -242,19 +242,28 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("beat-stop", () => clearInterval(pulse));
 });
 
-/* Liquid glass magnifier lens */
+/* Liquid glass magnifier lens — poori site */
 document.addEventListener("DOMContentLoaded", () => {
   if (window.innerWidth <= 900 || !window.matchMedia("(pointer:fine)").matches) return;
   const ring = document.querySelector(".sanki-cursor-ring");
   if (!ring) return;
   const lens = document.createElement("div"); lens.className = "glass-lens";
   const inner = document.createElement("div"); inner.className = "glass-lens-inner";
-  const main = document.querySelector("main");
-  if (main) inner.appendChild(main.cloneNode(true));
   lens.appendChild(inner); ring.appendChild(lens);
+  const build = () => {
+    inner.innerHTML = "";
+    const clone = document.body.cloneNode(true);
+    clone.querySelectorAll(".sanki-cursor,.sanki-cursor-ring,.cursor-note,.cursor-ripple,script,.glass-lens").forEach(el => el.remove());
+    clone.removeAttribute("class");
+    inner.appendChild(clone);
+  };
+  setTimeout(build, 900);
+  window.addEventListener("beat-play", () => setTimeout(build, 60));
   const Z = 1.85, R = 21;
-  document.addEventListener("mousemove", e => {
-    const mx = e.clientX + scrollX, my = e.clientY + scrollY;
-    inner.style.transform = `translate(${R - mx * Z}px,${R - my * Z}px) scale(${Z})`;
-  });
+  let mx = 0, my = 0;
+  document.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
+  (function loop(){
+    inner.style.transform = `translate(${R - (mx + scrollX) * Z}px,${R - (my + scrollY) * Z}px) scale(${Z})`;
+    requestAnimationFrame(loop);
+  })();
 });
