@@ -154,3 +154,16 @@ document.addEventListener("DOMContentLoaded", () => {
     `<a href="${slug}.html" class="${page===slug?"active":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg><span>${label}</span></a>`).join("");
   document.body.appendChild(bar);
 });
+
+/* PC sidebar default off, user on kare */
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.innerWidth <= 900) return;
+  const btn = document.createElement("button"); btn.className = "pc-sidebar-toggle";
+  btn.innerHTML = "<span></span><span></span><span></span>";
+  btn.setAttribute("aria-label", "Menu");
+  document.body.appendChild(btn);
+  btn.addEventListener("click", () => {
+    document.body.classList.toggle("sidebar-open");
+    btn.classList.toggle("open");
+  });
+});
