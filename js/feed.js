@@ -176,13 +176,13 @@ document.addEventListener("DOMContentLoaded", () => {
     mount(`${up ? `<div class="upcoming-glass"><img src="assets/images/music/${esc(up.poster || "brutal")}.svg" alt="${esc(up.title)}">
       <div><span class="news-tag">Upcoming Rap Song</span><h2>${esc(up.title)}</h2>
       <p class="sub">${esc(up.desc || "Dropping any time in the first week of 2027.")}</p>
-      <div class="eq">${"<i></i>".repeat(12)}</div></div></div>` : ""}
+      <div class="eq">${"<i></i>".repeat(12)}</div><a class="btn glass-btn presave-btn" href="https://distrokid.com/hyperfollow/terasanki/brutal" target="_blank" rel="noopener">Pre-Save BRUTAL</a></div></div>` : ""}
       <div class="feed-grid">${rest.map((r, i) => `<article class="feed-card">
       <div class="feed-thumb square"><img src="assets/images/music/${esc(r.poster)}.svg" alt="${esc(r.title)}" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
       <span class="num-badge">${String(i + 1).padStart(2, "0")}</span></div>
       <div class="feed-meta"><div><h4>${esc(r.title)}</h4><p>${esc(r.desc || "Tera Sanki")}</p>
-      ${r.youtube ? `<a class="btn" href="${esc(r.youtube)}" target="_blank">Watch</a>` : ""}
-      ${r.spotify ? `<a class="btn" href="${esc(r.spotify)}" target="_blank">Spotify</a>` : ""}</div></div></article>`).join("")}</div>`);
+      ${r.youtube ? `<a class="btn glass-btn" href="${esc(r.youtube)}" target="_blank">Watch</a>` : ""}
+      ${r.spotify ? `<a class="btn glass-btn" href="${esc(r.spotify)}" target="_blank">Spotify</a>` : ""}</div></div></article>`).join("")}</div>`);
   }
   if (page === "gallery") {
     const imgs = ["6296503716609201499","6296503716609201500","6296503716609201501","6296503716609201502"];
