@@ -8,6 +8,15 @@ function scrollFade(wrap){
   window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 }
 document.addEventListener("DOMContentLoaded",()=>{
+  const header=document.querySelector(".header");
+  if(header && !header.querySelector(".nav-toggle")){
+    const btn=document.createElement("button");
+    btn.className="nav-toggle";btn.setAttribute("aria-label","Menu");
+    btn.innerHTML="<span></span><span></span><span></span>";
+    header.appendChild(btn);
+    btn.addEventListener("click",()=>{header.classList.toggle("nav-open");btn.classList.toggle("open");});
+    header.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{header.classList.remove("nav-open");btn.classList.remove("open");}));
+  }
   const existing=document.querySelector(".cinematic-bg");
   if(existing){scrollFade(existing);return;}
   const wrap=document.createElement("div");wrap.className="cinematic-bg";

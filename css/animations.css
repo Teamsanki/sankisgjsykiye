@@ -416,3 +416,28 @@ img,video{max-width:100%}
 body{background:#050505}
 .hero{background:radial-gradient(ellipse at 75% 40%,rgba(72,32,33,.55),rgba(23,16,17,.35) 40%,rgba(8,9,9,.25) 78%)}
 .section{background:rgba(5,5,5,.78)}
+
+/* ---------- Side menu: PC sidebar, mobile drawer ---------- */
+.nav-toggle{display:none;background:none;border:1px solid rgba(255,255,255,.35);width:44px;height:40px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;z-index:70}
+.nav-toggle span{display:block;width:20px;height:2px;background:#fff;transition:.3s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(min-width:901px){
+  .header{position:fixed;left:0;top:0;bottom:0;width:212px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:44px;padding:34px 26px;background:rgba(5,5,5,.84);backdrop-filter:blur(14px);border-right:1px solid rgba(255,255,255,.14);border-bottom:none;z-index:60}
+  .header .brand{font-size:27px;line-height:1.15}
+  .header nav{flex-direction:column;align-items:flex-start;gap:20px;width:100%}
+  .header nav a{font-size:11px;letter-spacing:.22em;padding:4px 0;position:relative}
+  main,.footer{margin-left:212px}
+  .container{width:min(1080px,calc(100vw - 320px))}
+  .ts-hero,.ts-section{padding-left:6%;padding-right:6%}
+}
+@media(max-width:900px){
+  .header{position:fixed;left:0;right:0;top:0;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 5vw;background:rgba(5,5,5,.86);backdrop-filter:blur(14px);z-index:60}
+  .nav-toggle{display:flex}
+  .header nav{position:fixed;top:0;right:0;bottom:0;width:min(76vw,300px);flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:96px 30px 30px;background:rgba(8,8,8,.97);border-left:1px solid rgba(255,255,255,.16);transform:translateX(105%);transition:transform .38s cubic-bezier(.22,1,.36,1);z-index:65}
+  .header.nav-open nav{transform:translateX(0);box-shadow:-30px 0 60px rgba(0,0,0,.6)}
+  .header nav a{font-size:15px;letter-spacing:.2em;padding:13px 0;width:100%;border-bottom:1px solid rgba(255,255,255,.08)}
+  .hero{padding-top:150px}
+  .ts-hero{padding-top:130px}
+}
