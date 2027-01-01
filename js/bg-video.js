@@ -174,3 +174,21 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.classList.toggle("open");
   });
 });
+
+/* Sanki custom cursor — music note */
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.innerWidth <= 900 || !window.matchMedia("(pointer:fine)").matches) return;
+  const cur = document.createElement("div"); cur.className = "sanki-cursor";
+  cur.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M9 18V5l12-2v13" stroke="#ffcf3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="#d82d32"/><circle cx="18" cy="16" r="3" fill="#d82d32"/></svg>';
+  const ring = document.createElement("div"); ring.className = "sanki-cursor-ring";
+  document.body.append(cur, ring);
+  let x = -100, y = -100, rx = -100, ry = -100;
+  document.addEventListener("mousemove", e => { x = e.clientX; y = e.clientY;
+    cur.style.transform = `translate(${x - 4}px,${y - 4}px)`; });
+  (function loop(){ rx += (x - rx) * .16; ry += (y - ry) * .16;
+    ring.style.transform = `translate(${rx - 18}px,${ry - 18}px)`; requestAnimationFrame(loop); })();
+  document.querySelectorAll("a,button,.yt-thumb,.beat-play").forEach(el => {
+    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
+    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
+  });
+});

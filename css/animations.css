@@ -872,3 +872,13 @@ nav.drawer-nav.open a{transform:none;opacity:1}
 .scroll-toast .st-hand{display:inline-block;animation:stSwipe 1s ease-in-out infinite alternate}
 @keyframes stSwipe{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
 @media(min-width:901px){.header .nav-toggle,.header .floating-toggle{display:none!important}}
+@media(pointer:fine){
+  body,a,button{cursor:none!important}
+  .sanki-cursor{position:fixed;left:0;top:0;z-index:999;width:26px;height:26px;pointer-events:none;
+    filter:drop-shadow(0 2px 8px rgba(216,45,50,.65));transition:width .2s,height .2s}
+  .sanki-cursor svg{width:100%;height:100%}
+  .sanki-cursor-ring{position:fixed;left:0;top:0;z-index:998;width:36px;height:36px;border-radius:50%;pointer-events:none;
+    border:1.5px solid rgba(255,207,63,.75);box-shadow:0 0 18px rgba(216,45,50,.35);transition:width .2s,height .2s,border-color .2s}
+  body.cursor-hover .sanki-cursor{width:34px;height:34px}
+  body.cursor-hover .sanki-cursor-ring{width:52px;height:52px;border-color:rgba(255,90,90,.95)}
+}
