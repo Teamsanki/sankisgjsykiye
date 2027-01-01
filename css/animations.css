@@ -804,3 +804,19 @@ nav.drawer-nav.open a{transform:none;opacity:1}
 .app-bottom-bar a svg{width:23px;height:23px}
 .app-bottom-bar a.active{background:linear-gradient(120deg,rgba(255,90,90,.8),rgba(216,45,50,.55) 55%,rgba(255,190,110,.65));color:#fff}
 @media(min-width:901px){.app-bottom-bar{left:50%;right:auto;transform:translateX(-50%);width:560px}}
+
+/* PC sidebar, mobile bottom bar */
+@media(min-width:901px){
+  .header{top:14px;left:14px;right:auto;width:250px;height:calc(100dvh - 28px);border-radius:30px;
+    flex-direction:column;align-items:flex-start;padding:28px 18px;border:1px solid rgba(255,255,255,.30)}
+  main,.footer{margin-left:282px!important}
+  .floating-toggle{display:none!important}
+  nav.drawer-nav{position:static;transform:none;width:100%;height:auto;padding:18px 0 0;background:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;overflow:visible}
+  nav.drawer-nav a{opacity:1;transform:none}
+  .app-bottom-bar{display:none!important}
+}
+@media(max-width:900px){
+  body{padding-bottom:104px}
+  .lang-fab{bottom:112px!important}
+}
