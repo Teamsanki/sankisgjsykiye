@@ -489,3 +489,58 @@ body{background:#050505}
   .ts-hero{padding-top:calc(56.25vw + 120px)}
   .hero{padding-top:calc(56.25vw + 116px)}
 }
+
+/* ---------- YouTube feed / beats / music / gallery unique ---------- */
+html{background:#050505}
+.cinematic-bg video.bg-blur{opacity:.32;filter:blur(30px) brightness(.3) saturate(.55)}
+.cinematic-overlay{background:linear-gradient(to bottom,rgba(0,0,0,.62),rgba(0,0,0,.25) 40%,#050505 100%),rgba(0,0,0,.42)}
+.header{z-index:80}.header nav{z-index:85}
+.feed-chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.chip{background:rgba(255,255,255,.08);color:#eee;border:1px solid rgba(255,255,255,.18);padding:9px 18px;border-radius:999px;cursor:pointer;font-size:12px;letter-spacing:.08em;backdrop-filter:blur(10px)}
+.chip.on{background:#fff;color:#000}
+.feed-player{max-width:920px;margin:0 auto 38px}
+.feed-player video{width:100%;aspect-ratio:16/9;background:#000;border-radius:18px;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.feed-now{display:flex;gap:14px;align-items:center;margin-top:16px}
+.feed-now h3{margin:0;font-size:22px}.feed-now p{margin:3px 0 0;color:#aaa;font-size:13px}
+.feed-avatar{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:linear-gradient(135deg,#d82d32,#c9a56a);font-weight:800;font-size:14px;color:#fff}
+.feed-avatar.sm{width:38px;height:38px;flex-basis:38px;font-size:12px}
+.feed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 20px}
+.feed-card{cursor:pointer}
+.feed-thumb{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#111;border:1px solid rgba(255,255,255,.12)}
+.feed-thumb video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.feed-card:hover .feed-thumb video{transform:scale(1.06)}
+.feed-play{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.8);opacity:.92}
+.feed-dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.82);color:#fff;font-size:11px;padding:3px 7px;border-radius:6px}
+.feed-meta{display:flex;gap:12px;margin-top:13px}
+.feed-meta h4{margin:0 0 4px;font-size:15.5px;line-height:1.35}
+.feed-meta p{margin:0;color:#9a9a9a;font-size:12.5px;line-height:1.55}
+.beat-art{position:relative;border-radius:16px;aspect-ratio:16/9;background:linear-gradient(140deg,rgba(216,45,50,.5),#141414 55%,rgba(201,165,106,.4));border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;overflow:hidden}
+.wave{display:flex;align-items:center;gap:3px;height:64px;width:82%}
+.wave span{flex:1;background:rgba(255,255,255,.75);border-radius:3px;min-height:8%}
+.beat-card.playing .wave span{animation:eq 0.7s ease-in-out infinite alternate;background:#fff}
+.beat-card.playing .wave span:nth-child(odd){animation-delay:.18s}
+@keyframes eq{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+.beat-play{position:absolute;width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px)}
+body.music-page .card{border-radius:20px;background:rgba(16,18,18,.72);backdrop-filter:blur(14px);position:relative}
+body.music-page .card img.poster{border-radius:14px;object-fit:contain;background:#000}
+.track-no{position:absolute;top:14px;left:14px;z-index:3;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px}
+body.music-page .upcoming{border-radius:24px;background:rgba(14,14,16,.55);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.18);padding:28px;position:relative}
+.eq{position:absolute;right:22px;bottom:20px;display:flex;gap:4px;align-items:flex-end;height:26px}
+.eq span{width:5px;background:linear-gradient(#d82d32,#c9a56a);border-radius:3px;animation:eq .6s ease-in-out infinite alternate}
+.eq span:nth-child(1){height:45%}.eq span:nth-child(2){height:90%;animation-delay:.12s}.eq span:nth-child(3){height:60%;animation-delay:.24s}.eq span:nth-child(4){height:100%;animation-delay:.06s}.eq span:nth-child(5){height:52%;animation-delay:.3s}
+.gallery-grid{columns:3;column-gap:18px;display:block!important}
+.gallery-item{break-inside:avoid;margin:0 0 18px;border-radius:18px;border:1px solid rgba(255,255,255,.14);cursor:zoom-in}
+.gallery-item img{width:100%;height:auto;display:block}
+.gallery-item:nth-child(odd) img{aspect-ratio:4/5;object-fit:cover}
+.gallery-item:nth-child(even) img{aspect-ratio:4/3;object-fit:cover}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.92);backdrop-filter:blur(16px);display:none;place-items:center;padding:28px}
+.lightbox.open{display:grid}
+.lightbox img{max-width:min(94vw,980px);max-height:82vh;border-radius:18px;border:1px solid rgba(255,255,255,.25)}
+.lightbox p{color:#eee;letter-spacing:.24em;font-size:12px;text-align:center}
+.lb-close{position:absolute;top:20px;right:22px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:18px;cursor:pointer}
+@media(max-width:900px){
+  .feed-grid{grid-template-columns:1fr;gap:30px}
+  .gallery-grid{columns:2;column-gap:12px}
+  .gallery-item{margin-bottom:12px;border-radius:14px}
+  .header nav{background:rgba(10,10,12,.58)}
+}
