@@ -469,3 +469,15 @@ body{background:#050505}
   .header .brand{position:relative;z-index:66}
   .nav-toggle{position:relative;z-index:70;background:rgba(5,5,5,.6)}
 }
+
+/* ---------- Liquid glass sidebar + asli SVG icons ---------- */
+.header nav a .nav-ic svg{width:19px;height:19px;display:block}
+.header{background:rgba(12,12,14,.38)!important;backdrop-filter:blur(22px) saturate(170%)!important;-webkit-backdrop-filter:blur(22px) saturate(170%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.35)}
+@media(min-width:901px){
+  .header{border-right:1px solid rgba(255,255,255,.18)}
+}
+@media(max-width:900px){
+  .header{border-bottom:1px solid rgba(255,255,255,.16)}
+  .header nav{background:rgba(12,12,14,.42);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border-left:1px solid rgba(255,255,255,.22);box-shadow:inset 1px 0 0 rgba(255,255,255,.18),-30px 0 60px rgba(0,0,0,.45)}
+  .header nav a .nav-ic{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.20)}
+}
