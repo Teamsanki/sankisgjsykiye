@@ -2,7 +2,7 @@ window.SANKI_CONFIG={
   features:{journey:true,gallery:true,videoBackground:true},
 
   releases:[
-    {status:"upcoming",title:"BRUTAL",poster:"na",youtube:"",spotify:"",desc:"BRUTAL — dropping any time in the first week of 2027."},
+    {status:"upcoming",title:"BRUTAL",poster:"brutal",youtube:"",spotify:"",desc:"BRUTAL — dropping any time in the first week of 2027."},
     {title:"SPELLBOUND",poster:"spellbound",youtube:"https://youtu.be/SJbmLgU3VrE",spotify:"https://open.spotify.com/track/0EoPtYO0fwzYCzmPRdmWzg?si=c0d26682083f408b",desc:"A romantic track about unexpectedly falling for someone's eyes. Her surma-filled eyes leave me feeling as if I've been struck right through. A man who was never caught in a police net now finds himself trapped in the beauty of her hair. Sometimes, the most unexpected capture is love."},
     {title:"DUNGEON",poster:"dungeon",youtube:"https://youtu.be/p0zYih3m69k",spotify:"https://open.spotify.com/track/4CI1Axdm1YeQ4CPhwAvJfG?si=51a4afd22ed14d38",desc:"A dark and fearless track built around the idea of an old prison where jealous rivals and haters are locked away. The message is clear: once they enter this dungeon, there is no way back."},
     {title:"DOOMED",poster:"doomed",youtube:"https://youtu.be/U2Um4XOQ08E",spotify:"https://open.spotify.com/track/37pMK9JX9sYOzuZ4BNYLiI?si=2935efc4262d45b5",desc:"A song about destruction, destiny, and a final journey written in the days of youth. It reflects a darker vision of life, carrying the weight of an ending that feels written long before it arrives."},
