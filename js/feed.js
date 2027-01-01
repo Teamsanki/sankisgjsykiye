@@ -224,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
     journey:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
     presave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>'
   };
-  const fix = () => document.querySelectorAll("main .btn").forEach(b => {
+  const fix = () => document.querySelectorAll("main .btn, main a").forEach(b => { if(!/explore|journey|discover|youtube|instagram|watch|spotify|pre-?save|more about/i.test(b.textContent)) return;
     if (b.dataset.iconDone) return;
     const t = b.textContent.replace(/[^\x00-\x7F]/g, "").trim();
     const key = /spotify/i.test(t) ? "spotify" : /pre-?save/i.test(t) ? "presave" : /journey/i.test(t) ? "journey" : /music/i.test(t) ? "music" : "watch";
