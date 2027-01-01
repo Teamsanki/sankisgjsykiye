@@ -181,6 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const cur = document.createElement("div"); cur.className = "sanki-cursor";
   cur.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M9 18V5l12-2v13" stroke="#ffcf3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="#d82d32"/><circle cx="18" cy="16" r="3" fill="#d82d32"/></svg>';
   const ring = document.createElement("div"); ring.className = "sanki-cursor-ring";
+  ring.style.cssText="position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:1.5px solid rgba(255,207,63,.85);background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 20px rgba(216,45,50,.35);overflow:hidden;pointer-events:none";
   cur.appendChild(ring); document.body.appendChild(cur);
   let x = -100, y = -100, rx = -100, ry = -100;
   document.addEventListener("mousemove", e => { x = e.clientX; y = e.clientY;
