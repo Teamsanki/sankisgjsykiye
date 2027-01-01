@@ -196,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
   if (window.innerWidth <= 900 || !window.matchMedia("(pointer:fine)").matches) return;
   const cur = document.querySelector(".sanki-cursor");
-  if (cur) cur.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.5 19z" fill="#111" stroke="#ffcf3f" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.6" cy="9.2" r="1.7" fill="#d82d32"/></svg>';
+  if (cur) cur.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.5 19z" fill="#111" stroke="#ffcf3f" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.6" cy="9.2" r="1.7" fill="#d82d32"/></svg>');
   let last = 0;
   document.addEventListener("mousemove", e => {
     const now = Date.now(); if (now - last < 90) return; last = now;
