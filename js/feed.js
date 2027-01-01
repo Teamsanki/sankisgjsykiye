@@ -127,21 +127,25 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".sub").forEach(el => { if (/LOAD SOON/i.test(el.textContent)) el.remove(); });
   };
   if (page === "videos") {
-    const rel = (cfg.releases || []).filter(r => r.youtube);
-    const up = (cfg.releases || []).find(r => r.status === "upcoming");
-    let cards = "";
-    if (up) cards += `<article class="feed-card"><div class="feed-thumb" data-upcoming="1">
-      <img src="assets/images/music/${esc(up.poster || "brutal")}.svg" alt="${esc(up.title)}" onerror="this.style.display='none'">
-      <span class="play-badge">▶</span><span class="yt-badge">Preview</span></div>
-      <div class="feed-meta"><div><h4>${esc(up.title)}</h4><p>Tera Sanki • Upcoming Rap Song<br>${esc(up.desc || "")}</p></div></div></article>`;
-    cards += rel.map(r => `<article class="feed-card"><div class="feed-thumb" data-yt="${esc(r.youtube)}">
-      <img src="https://i.ytimg.com/vi/${ytId(r.youtube)}/hqdefault.jpg" alt="${esc(r.title)}" loading="lazy">
-      <span class="play-badge">▶</span><span class="yt-badge">YouTube</span></div>
-      <div class="feed-meta"><div><h4>${esc(r.title)}</h4><p>Tera Sanki • Official Video</p></div></div></article>`).join("");
-    mount(`<div class="feed-grid">${cards}</div>`);
-    document.querySelectorAll("[data-yt]").forEach(el => el.addEventListener("click", () => window.open(el.dataset.yt, "_blank")));
-    const upEl = document.querySelector("[data-upcoming]");
-    if (upEl && up) upEl.addEventListener("click", () => { if (up.youtube) window.open(up.youtube, "_blank"); });
+    const rel = (cfg.releases || []).filter(r => r.youtube && r.status !== "upcoming");
+    mount(`<div class="yt-feed">${rel.map(r => `<article class="yt-card">
+      <div class="yt-thumb" data-yt="${ytId(r.youtube)}">
+        <img src="https://i.ytimg.com/vi/${ytId(r.youtube)}/hqdefault.jpg" alt="${esc(r.title)}" loading="lazy">
+        <span class="yt-play">▶</span></div>
+      <div class="yt-meta"><span class="yt-avatar">TS</span>
+        <div><h4>${esc(r.title)} | Tera Sanki | Official Video</h4>
+        <p>Tera Sanki<br>${esc(r.desc || "Official music video")}</p></div>
+        <span class="yt-dots">⋮</span></div></article>`).join("")}</div>
+      <div class="yt-player" id="ytPlayer"><button class="yt-close">✕</button><div class="yt-frame"></div></div>`);
+    const player = document.getElementById("ytPlayer");
+    document.querySelectorAll("[data-yt]").forEach(el => el.addEventListener("click", () => {
+      player.querySelector(".yt-frame").innerHTML =
+        `<iframe src="https://www.youtube.com/embed/${el.dataset.yt}?autoplay=1&rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      player.classList.add("open");
+    }));
+    const close = () => { player.classList.remove("open"); player.querySelector(".yt-frame").innerHTML = ""; };
+    player.querySelector(".yt-close").addEventListener("click", close);
+    player.addEventListener("click", e => { if (e.target === player) close(); });
   }
   if (page === "beats") {
     const beats = (cfg.beats && cfg.beats.length) ? cfg.beats : ((cfg.sankiBeats || {}).samples || []);
