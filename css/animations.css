@@ -612,3 +612,10 @@ img.feed-avatar{object-fit:cover;border:2px solid rgba(255,255,255,.35);padding:
   nav.drawer-nav a{width:100%;margin:0!important;justify-content:flex-start;align-self:stretch;min-height:52px;font-size:14.5px}
   nav.drawer-nav a .nav-ic{width:38px;height:38px;flex-basis:38px}
 }
+
+/* Hamburger: 3 line -> cross animation */
+.nav-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:48px;height:48px;cursor:pointer}
+.nav-toggle span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform .35s cubic-bezier(.22,.9,.3,1),opacity .25s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0;transform:scaleX(.2)}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}

@@ -6,9 +6,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (page === "videos") {
     const hero = document.querySelector(".hero .container");
     if (hero) hero.querySelector(".sub").textContent = "Official videos, visuals aur behind-the-scenes — sab ek feed mein.";
-    const rel = ((window.SANKI_CONFIG || {}).releases || []).filter(r => r.youtube);
+    const rel = ((window.SANKI_CONFIG || {}).releases || []).filter(r => r.youtube && r.status !== "upcoming");
     const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{6,})/); return m ? m[1] : ""; };
-    const up = (window.SANKI_CONFIG || {}).upcoming || {};
+    const up = ((window.SANKI_CONFIG || {}).releases || []).find(r => r.status === "upcoming") || {};
     const vids = rel.map(r => ({id: ytId(r.youtube), url: r.youtube, title: r.title + " — Official Video", tag: "Official Video"}));
     vids.unshift(up.youtube
       ? {id: ytId(up.youtube), url: up.youtube, title: (up.title || "BRUTAL") + " — Official Video", tag: "Upcoming Rap Song"}
@@ -100,14 +100,15 @@ document.addEventListener("DOMContentLoaded", () => {
   if (page === "news" && window.SANKI_CONFIG) {
     const cfg = window.SANKI_CONFIG, box = document.getElementById("newsFeed");
     const items = [];
-    if (cfg.upcoming && cfg.upcoming.title) items.push({
-      tag: "Upcoming Song", title: cfg.upcoming.title + " — Dropping Any Time",
-      body: cfg.upcoming.description || (cfg.upcoming.title + " jald aa raha hai."),
-      img: cfg.upcoming.poster ? "assets/images/music/" + cfg.upcoming.poster + ".svg" : "",
-      link: cfg.upcoming.youtube || "music.html", cta: cfg.upcoming.youtube ? "YouTube par dekho" : "Music page par dekho"});
-    (cfg.releases || []).forEach(r => items.push({
+    const upSong = (cfg.releases || []).find(r => r.status === "upcoming");
+    if (upSong) items.push({
+      tag: "Upcoming Song", title: upSong.title + " — Dropping Any Time",
+      body: upSong.desc || upSong.description || (upSong.title + " jald aa raha hai."),
+      img: upSong.poster ? "assets/images/music/" + upSong.poster + ".svg" : "",
+      link: upSong.youtube || "music.html", cta: upSong.youtube ? "YouTube par dekho" : "Music page par dekho"});
+    (cfg.releases || []).filter(r => r.status !== "upcoming").forEach(r => items.push({
       tag: "Released", title: r.title + " — Out Now",
-      body: r.description || ("Tera Sanki ka gaana " + r.title + " ab sab jagah sun sakte ho."),
+      body: r.desc || r.description || ("Tera Sanki ka gaana " + r.title + " ab sab jagah sun sakte ho."),
       img: r.poster ? "assets/images/music/" + r.poster + ".svg" : "",
       link: r.youtube || "music.html", cta: "Suno / Dekho"}));
     box.innerHTML = items.map(n => `<article class="news-card">
