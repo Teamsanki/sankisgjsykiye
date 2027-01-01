@@ -111,3 +111,84 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("blur", () => document.body.classList.add("secure-blur"));
   window.addEventListener("focus", () => document.body.classList.remove("secure-blur"));
 });
+
+/* ---------- Videos / Music / Gallery / Beats feeds ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  const page = (location.pathname.split("/").pop() || "index").replace(".html", "");
+  const cfg = window.SANKI_CONFIG || {};
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const ytId = u => { const m = String(u || "").match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{6,})/); return m ? m[1] : ""; };
+  const main = document.querySelector("main"); if (!main) return;
+  const mount = html => {
+    let sec = document.getElementById("feedMount");
+    if (!sec) { sec = document.createElement("section"); sec.className = "section"; sec.id = "feedMount";
+      sec.innerHTML = '<div class="container"></div>'; main.appendChild(sec); }
+    sec.querySelector(".container").innerHTML = html;
+    document.querySelectorAll(".sub").forEach(el => { if (/LOAD SOON/i.test(el.textContent)) el.remove(); });
+  };
+  if (page === "videos") {
+    const rel = (cfg.releases || []).filter(r => r.youtube);
+    const up = (cfg.releases || []).find(r => r.status === "upcoming");
+    let cards = "";
+    if (up) cards += `<article class="feed-card"><div class="feed-thumb" data-upcoming="1">
+      <img src="assets/images/music/${esc(up.poster || "brutal")}.svg" alt="${esc(up.title)}" onerror="this.style.display='none'">
+      <span class="play-badge">▶</span><span class="yt-badge">Preview</span></div>
+      <div class="feed-meta"><div><h4>${esc(up.title)}</h4><p>Tera Sanki • Upcoming Rap Song<br>${esc(up.desc || "")}</p></div></div></article>`;
+    cards += rel.map(r => `<article class="feed-card"><div class="feed-thumb" data-yt="${esc(r.youtube)}">
+      <img src="https://i.ytimg.com/vi/${ytId(r.youtube)}/hqdefault.jpg" alt="${esc(r.title)}" loading="lazy">
+      <span class="play-badge">▶</span><span class="yt-badge">YouTube</span></div>
+      <div class="feed-meta"><div><h4>${esc(r.title)}</h4><p>Tera Sanki • Official Video</p></div></div></article>`).join("");
+    mount(`<div class="feed-grid">${cards}</div>`);
+    document.querySelectorAll("[data-yt]").forEach(el => el.addEventListener("click", () => window.open(el.dataset.yt, "_blank")));
+    const upEl = document.querySelector("[data-upcoming]");
+    if (upEl && up) upEl.addEventListener("click", () => { if (up.youtube) window.open(up.youtube, "_blank"); });
+  }
+  if (page === "beats") {
+    const beats = (cfg.beats && cfg.beats.length) ? cfg.beats : ((cfg.sankiBeats || {}).samples || []);
+    mount(`<div class="feed-grid">${beats.map((b, i) => `<article class="feed-card beat-card">
+      <div class="beat-art"><div class="wave">${"<i></i>".repeat(28)}</div>
+      <button class="beat-play" data-i="${i}">▶</button></div>
+      <div class="feed-meta"><span class="feed-avatar sm">SB</span><div><h4>${esc(b.title)}</h4>
+      <p>${esc(b.genre)} • ${esc(b.bpm)} BPM • ${esc(b.key)}<br>30 sec preview${b.price ? " • ₹" + esc(b.price) : ""}</p></div></div>
+      <div class="beat-actions">
+        ${b.razorpay ? `<a class="btn beat-buy" href="${esc(b.razorpay)}" target="_blank">Buy Full Beat${b.price ? " — ₹" + esc(b.price) : ""}</a>` : ""}
+        <button class="btn beat-bargain" data-title="${esc(b.title)}" data-price="${esc(b.price || "")}">Bargain Karo</button>
+      </div><p class="beat-note">Payment ke baad full WAV + stems download milenge.</p></article>`).join("")}</div>`);
+    let audio = null, timer = null, playing = -1;
+    document.querySelectorAll(".beat-play").forEach(btn => btn.addEventListener("click", () => {
+      const i = Number(btn.dataset.i), b = beats[i];
+      if (playing === i && audio) { audio.pause(); btn.textContent = "▶"; playing = -1; return; }
+      if (audio) audio.pause(); clearTimeout(timer);
+      document.querySelectorAll(".beat-play").forEach(x => x.textContent = "▶");
+      const src = b.preview && (b.preview.startsWith("http") || b.preview.startsWith("data:")) ? b.preview : "assets/music/" + encodeURIComponent(b.preview || "");
+      audio = new Audio(src); audio.play().catch(() => {}); btn.textContent = "❚❚"; playing = i;
+      timer = setTimeout(() => { if (audio) audio.pause(); btn.textContent = "▶"; playing = -1; }, 30000);
+    }));
+  }
+  if (page === "music") {
+    const rel = cfg.releases || [];
+    const up = rel.find(r => r.status === "upcoming");
+    const rest = rel.filter(r => r !== up);
+    mount(`${up ? `<div class="upcoming-glass"><img src="assets/images/music/${esc(up.poster || "brutal")}.svg" alt="${esc(up.title)}">
+      <div><span class="news-tag">Upcoming Rap Song</span><h2>${esc(up.title)}</h2>
+      <p class="sub">${esc(up.desc || "Dropping any time in the first week of 2027.")}</p>
+      <div class="eq">${"<i></i>".repeat(12)}</div></div></div>` : ""}
+      <div class="feed-grid">${rest.map((r, i) => `<article class="feed-card">
+      <div class="feed-thumb square"><img src="assets/images/music/${esc(r.poster)}.svg" alt="${esc(r.title)}" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+      <span class="num-badge">${String(i + 1).padStart(2, "0")}</span></div>
+      <div class="feed-meta"><div><h4>${esc(r.title)}</h4><p>${esc(r.desc || "Tera Sanki")}</p>
+      ${r.youtube ? `<a class="btn" href="${esc(r.youtube)}" target="_blank">Watch</a>` : ""}
+      ${r.spotify ? `<a class="btn" href="${esc(r.spotify)}" target="_blank">Spotify</a>` : ""}</div></div></article>`).join("")}</div>`);
+  }
+  if (page === "gallery") {
+    const imgs = ["6296503716609201499","6296503716609201500","6296503716609201501","6296503716609201502"];
+    mount(`<div class="masonry">${imgs.map((n, i) => `<figure class="masonry-item">
+      <img src="assets/images/gallery/${n}.jpg" alt="Tera Sanki photo ${i + 1}" loading="lazy">
+      <figcaption>TERA SANKI</figcaption></figure>`).join("")}</div>
+      <div class="lightbox" id="lb"><button class="lb-close">✕</button><img alt=""><p></p></div>`);
+    const lb = document.getElementById("lb");
+    document.querySelectorAll(".masonry-item img").forEach(img => img.addEventListener("click", () => {
+      lb.querySelector("img").src = img.src; lb.classList.add("open"); }));
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+  }
+});
