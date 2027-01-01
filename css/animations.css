@@ -681,3 +681,5 @@ img.feed-avatar{object-fit:cover;border:2px solid rgba(255,255,255,.35);padding:
 body{top:0!important}
 font{background:none!important;box-shadow:none!important}
 .video-background{display:none!important}
+.lyrics-body p{margin:0 0 6px;font-size:18px}
+.lyrics-body p:first-of-type::first-letter{font-size:inherit;float:none;padding:0;color:inherit}
