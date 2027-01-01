@@ -267,3 +267,12 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(loop);
   })();
 });
+
+/* Lens content ke paas bada */
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.innerWidth <= 900) return;
+  document.querySelectorAll("h1,h2,h3,p,.yt-card,.beat-card,.release-card,.news-article,img").forEach(el => {
+    el.addEventListener("mouseenter", () => document.body.classList.add("lens-big"));
+    el.addEventListener("mouseleave", () => document.body.classList.remove("lens-big"));
+  });
+});
