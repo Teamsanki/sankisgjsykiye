@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     const navEl=header.querySelector("nav");
     if(navEl){["lyrics|Lyrics","news|News"].forEach(x=>{const [k,t]=x.split("|");
       if(!navEl.querySelector(`a[href="${k}.html"]`)){const a=document.createElement("a");a.href=k+".html";a.textContent=t;navEl.appendChild(a);}});}
-    if(navEl&&window.innerWidth<=900){navEl.classList.add("drawer-nav");document.body.appendChild(navEl);}
+    if(navEl&&window.innerWidth<=900){navEl.classList.add("drawer-nav");document.body.appendChild(navEl);btn.classList.add("floating-toggle");document.body.appendChild(btn);}
     btn.addEventListener("click",()=>{btn.classList.toggle("open");
       if(navEl&&navEl.classList.contains("drawer-nav"))navEl.classList.toggle("open");
       else header.classList.toggle("nav-open");});
@@ -49,4 +49,24 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.body.prepend(wrap);
   wrap.querySelectorAll("video").forEach(v=>{v.src=window.BRUTAL_BG;v.muted=true;v.play().catch(()=>{});});
   scrollFade(wrap);
+});
+
+/* ---------- Site load animation: TERA SANKI type hoke gayab ---------- */
+document.addEventListener("DOMContentLoaded",()=>{
+  if(sessionStorage.getItem("ts-loaded"))return;
+  sessionStorage.setItem("ts-loaded","1");
+  const ov=document.createElement("div");ov.className="ts-loader";
+  ov.innerHTML='<div class="ts-load-name"><span class="ts-red"></span><span class="ts-white"></span><i class="ts-caret"></i></div><div class="ts-load-bar"><i></i></div>';
+  document.body.appendChild(ov);
+  const red=ov.querySelector(".ts-red"),white=ov.querySelector(".ts-white"),bar=ov.querySelector(".ts-load-bar i");
+  const word="TERA SANKI";let i=0;
+  const tick=()=>{
+    i++;
+    red.textContent=word.slice(0,Math.min(i,4));
+    white.textContent=i>4?word.slice(4,i):"";
+    bar.style.width=(i/word.length*100)+"%";
+    if(i<word.length)setTimeout(tick,85);
+    else setTimeout(()=>{ov.classList.add("done");setTimeout(()=>ov.remove(),650);},420);
+  };
+  setTimeout(tick,120);
 });

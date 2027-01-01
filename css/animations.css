@@ -627,3 +627,24 @@ img.feed-avatar{object-fit:cover;border:2px solid rgba(255,255,255,.35);padding:
   nav.drawer-nav a .nav-ic{width:34px;height:34px;flex-basis:34px;border-radius:11px}
   nav.drawer-nav a .nav-ic svg{width:17px;height:17px}
 }
+
+/* Cross button drawer ke upar */
+@media(max-width:900px){
+  .floating-toggle{position:fixed;top:14px;right:14px;z-index:120}
+  nav.drawer-nav a{opacity:0;transform:translateX(26px);transition:opacity .35s,transform .45s cubic-bezier(.22,.9,.3,1)}
+  nav.drawer-nav.open a{opacity:1;transform:none}
+  nav.drawer-nav.open a:nth-child(1){transition-delay:.05s}nav.drawer-nav.open a:nth-child(2){transition-delay:.10s}
+  nav.drawer-nav.open a:nth-child(3){transition-delay:.15s}nav.drawer-nav.open a:nth-child(4){transition-delay:.20s}
+  nav.drawer-nav.open a:nth-child(5){transition-delay:.25s}nav.drawer-nav.open a:nth-child(6){transition-delay:.30s}
+  nav.drawer-nav.open a:nth-child(7){transition-delay:.35s}nav.drawer-nav.open a:nth-child(8){transition-delay:.40s}
+  nav.drawer-nav.open a:nth-child(9){transition-delay:.45s}
+}
+/* TERA SANKI load animation */
+.ts-loader{position:fixed;inset:0;z-index:300;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s,visibility .6s}
+.ts-loader.done{opacity:0;visibility:hidden}
+.ts-load-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(46px,11vw,96px);letter-spacing:.06em;color:#fff;display:flex;align-items:center;min-height:1.1em}
+.ts-load-name .ts-red{color:#e10600}
+.ts-caret{display:inline-block;width:4px;height:.85em;background:#c9a56a;margin-left:8px;animation:tsBlink .7s steps(1) infinite}
+@keyframes tsBlink{50%{opacity:0}}
+.ts-load-bar{width:min(300px,62vw);height:3px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.ts-load-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e10600,#c9a56a);border-radius:99px;transition:width .12s}
