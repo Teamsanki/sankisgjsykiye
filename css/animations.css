@@ -871,3 +871,4 @@ nav.drawer-nav.open a{transform:none;opacity:1}
 .scroll-toast.show{opacity:1;transform:translate(-50%,0)}
 .scroll-toast .st-hand{display:inline-block;animation:stSwipe 1s ease-in-out infinite alternate}
 @keyframes stSwipe{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+@media(min-width:901px){.header .nav-toggle,.header .floating-toggle{display:none!important}}
