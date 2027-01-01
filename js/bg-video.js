@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     btn.innerHTML="<span></span><span></span><span></span>";
     header.appendChild(btn);
     btn.addEventListener("click",()=>{header.classList.toggle("nav-open");btn.classList.toggle("open");});
-    const icons={home:"⌂",music:"♫",videos:"▶",gallery:"▦",about:"◉",journey:"✦",beats:"⚡",contact:"✉",label:"◆"};
+    const icons={index:"⌂",home:"⌂",music:"♫",videos:"▶",gallery:"▦",about:"◉",journey:"✦",beats:"⚡",contact:"✉",label:"◆"};
     const here=(location.pathname.split("/").pop()||"index.html").replace(".html","");
     header.querySelectorAll("nav a").forEach(a=>{
       const key=(a.getAttribute("href")||"").replace(".html","");
