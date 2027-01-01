@@ -241,3 +241,20 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   window.addEventListener("beat-stop", () => clearInterval(pulse));
 });
+
+/* Liquid glass magnifier lens */
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.innerWidth <= 900 || !window.matchMedia("(pointer:fine)").matches) return;
+  const ring = document.querySelector(".sanki-cursor-ring");
+  if (!ring) return;
+  const lens = document.createElement("div"); lens.className = "glass-lens";
+  const inner = document.createElement("div"); inner.className = "glass-lens-inner";
+  const main = document.querySelector("main");
+  if (main) inner.appendChild(main.cloneNode(true));
+  lens.appendChild(inner); ring.appendChild(lens);
+  const Z = 1.85, R = 21;
+  document.addEventListener("mousemove", e => {
+    const mx = e.clientX + scrollX, my = e.clientY + scrollY;
+    inner.style.transform = `translate(${R - mx * Z}px,${R - my * Z}px) scale(${Z})`;
+  });
+});
