@@ -88,3 +88,25 @@ document.addEventListener("DOMContentLoaded", () => {
     else say("Bhai final hai — 15% se upar nahi ja sakta, Sanki ka nuksaan ho jayega. ₹" + Math.round(beat.price * 0.85) + " me done kar, code: SANKI15. Full WAV + stems turant milenge payment ke baad.");
   }));
 });
+
+/* ---------- Beats page security ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  const page = (location.pathname.split("/").pop() || "").replace(".html", "");
+  if (page !== "beats") return;
+  document.body.classList.add("secure-page");
+  ["contextmenu","selectstart","dragstart","copy","cut"].forEach(ev =>
+    document.addEventListener(ev, e => e.preventDefault()));
+  document.addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["i","j","c"].includes(k)) ||
+        (e.ctrlKey && ["u","s","p"].includes(k)) || e.key === "PrintScreen") {
+      e.preventDefault();
+      document.body.classList.add("secure-blur");
+      setTimeout(() => document.body.classList.remove("secure-blur"), 1600);
+    }
+  });
+  document.addEventListener("visibilitychange", () =>
+    document.body.classList.toggle("secure-blur", document.hidden));
+  window.addEventListener("blur", () => document.body.classList.add("secure-blur"));
+  window.addEventListener("focus", () => document.body.classList.remove("secure-blur"));
+});

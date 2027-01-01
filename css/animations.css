@@ -698,3 +698,7 @@ font{background:none!important;box-shadow:none!important}
 .bc-quick{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid rgba(255,255,255,.14)}
 .bc-quick button{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:12.5px}
 @media(max-width:700px){.feed-grid .beat-card{margin-bottom:8px}}
+body.secure-page{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body.secure-page img,body.secure-page video{pointer-events:none;-webkit-user-drag:none}
+body.secure-blur main,body.secure-blur .bargain-chat{filter:blur(22px) brightness(.5);transition:filter .25s}
+@media print{body.secure-page{display:none!important}}
