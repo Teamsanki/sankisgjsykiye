@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       const t=el.textContent.trim(); if(!t)return;
       if(!orig.has(el))orig.set(el,t);
       const o=orig.get(el);
-      el.textContent=(idx>=0&&DICT[o])?DICT[o][idx]:o;
+      const nv=(idx>=0&&DICT[o])?DICT[o][idx]:o; if(el.textContent!==nv)el.textContent=nv;
     });
     document.documentElement.lang=lang;
     localStorage.setItem("ts-lang",lang);
@@ -121,6 +121,5 @@ document.addEventListener("DOMContentLoaded",()=>{
   menu.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{apply(b.dataset.l);menu.classList.remove("open");}));
   const saved=localStorage.getItem("ts-lang")||"en";
   if(saved!=="en")setTimeout(()=>apply(saved),350);
-  new MutationObserver(()=>{const l=localStorage.getItem("ts-lang");if(l&&l!=="en")apply(l);})
-    .observe(document.body,{childList:true,subtree:true});
+  [600,1400].forEach(ms=>setTimeout(()=>{const l=localStorage.getItem("ts-lang");if(l&&l!=="en")apply(l);},ms));
 });
