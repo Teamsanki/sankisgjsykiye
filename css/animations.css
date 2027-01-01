@@ -704,3 +704,26 @@ body.secure-blur main,body.secure-blur .bargain-chat{filter:blur(22px) brightnes
 @media print{body.secure-page{display:none!important}}
 .beat-art::after{content:"SANKI BEATS • PREVIEW";position:absolute;left:0;right:0;bottom:10px;text-align:center;
   font-size:10px;letter-spacing:.34em;color:rgba(255,255,255,.55);pointer-events:none}
+
+/* PC: top bar, sidebar right se open */
+@media(min-width:901px){
+  .header{top:0;left:0;right:0;width:100%;height:72px;border-radius:0;flex-direction:row;align-items:center;
+    padding:0 28px;border:0;border-bottom:1px solid rgba(255,255,255,.18)}
+  main,.footer{margin-left:0!important}
+  .floating-toggle{position:fixed;top:12px;right:18px;z-index:120}
+  nav.drawer-nav{position:fixed;top:10px;right:10px;z-index:110;width:320px;height:calc(100dvh - 20px);overflow-y:auto;
+    display:flex;flex-direction:column;gap:2px;padding:84px 16px 20px;border-radius:30px;
+    background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(12,12,16,.34) 45%,rgba(12,12,16,.28));
+    backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);
+    border:1px solid rgba(255,255,255,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),-30px 0 60px rgba(0,0,0,.45);
+    transform:translateX(112%);transition:transform .4s cubic-bezier(.22,.9,.3,1)}
+  nav.drawer-nav.open{transform:none}
+  nav.drawer-nav a{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:6px 14px;border-radius:16px;
+    color:#f2f2f2;text-decoration:none;font-size:14.5px;letter-spacing:.14em;text-shadow:0 1px 12px rgba(0,0,0,.7);
+    opacity:0;transform:translateX(26px);transition:opacity .35s,transform .45s cubic-bezier(.22,.9,.3,1)}
+  nav.drawer-nav.open a{opacity:1;transform:none}
+  nav.drawer-nav a .nav-ic{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:12px;
+    background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.36)}
+  nav.drawer-nav a .nav-ic svg{width:18px;height:18px}
+  nav.drawer-nav a.active{background:linear-gradient(120deg,rgba(255,90,90,.75),rgba(216,45,50,.55) 55%,rgba(255,190,110,.60));color:#fff}
+}
