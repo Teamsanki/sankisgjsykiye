@@ -667,3 +667,13 @@ img.feed-avatar{object-fit:cover;border:2px solid rgba(255,255,255,.35);padding:
 .lang-menu.open{display:flex}
 .lang-menu button{background:none;border:0;color:#fff;text-align:left;padding:10px 18px;border-radius:12px;cursor:pointer;font-size:15px}
 .lang-menu button:hover{background:rgba(216,45,50,.55)}
+
+/* News: professional article style, card nahi */
+.news-article{max-width:780px;margin:0 auto 60px;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
+.news-article .news-tag{background:none;color:#e10600;padding:0;font-size:12px;letter-spacing:.28em}
+.news-article h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(34px,6vw,56px);line-height:1.12;margin:14px 0 16px}
+.news-byline{color:#9a9a9a;letter-spacing:.08em;text-transform:none;font-size:13.5px;padding:14px 0;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22);margin:0 0 28px}
+.news-article img{max-height:none;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin:0 0 30px}
+.news-article p{font-family:Georgia,'Times New Roman',serif;font-size:18.5px;line-height:1.85;color:#e6e6e6}
+.news-article p:first-of-type::first-letter{font-size:56px;line-height:.9;float:left;padding:6px 12px 0 0;color:#e10600;font-weight:700}
+.news-article .btn{margin-top:10px}
