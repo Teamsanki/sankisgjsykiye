@@ -15,6 +15,10 @@ window.SANKI_CONFIG={
     {title:"BATI BORE",poster:"bati-bore",youtube:"https://youtu.be/wN_Wol-aJIg",spotify:"https://open.spotify.com/track/49m013FzKmiDjt9JL068O7?si=4540f463709c4596",desc:"A bold Punjabi hip-hop statement aimed at haters and those who have something to say. The track delivers my response with an aggressive attitude and also pays tribute to my Ustad, Sidhu Moose Wala, through a meaningful reference."}
   ],
 
+  news:[
+    {tag:"News",date:"1 Jan 2027",title:"BRUTAL - UPCOMING TRACK",body:"BRUTAL is an upcoming rap track, dropping anytime between January 1st–7th.",img:"",link:"",cta:""}
+  ],
+
   sankiBeats:{
     online:true,
     officialSiteUrl:"https://YOUR-SANKI-BEATS-DOMAIN.com",
