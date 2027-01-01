@@ -677,3 +677,6 @@ img.feed-avatar{object-fit:cover;border:2px solid rgba(255,255,255,.35);padding:
 .news-article p{font-family:Georgia,'Times New Roman',serif;font-size:18.5px;line-height:1.85;color:#e6e6e6}
 .news-article p:first-of-type::first-letter{font-size:56px;line-height:.9;float:left;padding:6px 12px 0 0;color:#e10600;font-weight:700}
 .news-article .btn{margin-top:10px}
+.goog-te-banner-frame,.skiptranslate{display:none!important}
+body{top:0!important}
+font{background:none!important;box-shadow:none!important}

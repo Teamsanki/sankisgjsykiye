@@ -118,7 +118,18 @@ document.addEventListener("DOMContentLoaded",()=>{
   menu.innerHTML='<button data-l="en">English</button><button data-l="hi">हिन्दी</button><button data-l="pa">ਪੰਜਾਬੀ</button>';
   document.body.appendChild(menu);
   btn.addEventListener("click",()=>menu.classList.toggle("open"));
-  menu.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{apply(b.dataset.l);menu.classList.remove("open");}));
+  menu.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    const l=b.dataset.l;menu.classList.remove("open");
+    localStorage.setItem("ts-lang",l);
+    btn.querySelector("b").textContent=l==="hi"?"हिं":l==="pa"?"ਪੰ":"EN";
+    document.cookie="googtrans=/en/"+l+";path=/";
+    const combo=document.querySelector(".goog-te-combo");
+    if(combo){combo.value=l;combo.dispatchEvent(new Event("change"));}
+    else apply(l);
+  }));
+  const gt=document.createElement("div");gt.id="google_translate_element";gt.style.display="none";document.body.appendChild(gt);
+  window.googleTranslateElementInit=()=>{new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,hi,pa",autoDisplay:false},"google_translate_element");};
+  const gs=document.createElement("script");gs.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";document.body.appendChild(gs);
   const saved=localStorage.getItem("ts-lang")||"en";
   if(saved!=="en")setTimeout(()=>apply(saved),350);
   [600,1400].forEach(ms=>setTimeout(()=>{const l=localStorage.getItem("ts-lang");if(l&&l!=="en")apply(l);},ms));
