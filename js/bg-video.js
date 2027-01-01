@@ -30,12 +30,12 @@ document.addEventListener("DOMContentLoaded",()=>{
       contact:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
       label:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 9-7 9-7-9z"/></svg>'};
     const here=(location.pathname.split("/").pop()||"index.html").replace(".html","");
-    header.querySelectorAll("nav a").forEach(a=>{
+    document.querySelectorAll(".header nav a, nav.drawer-nav a").forEach(a=>{
       const key=(a.getAttribute("href")||"").replace(".html","");
       const ic=document.createElement("span");ic.className="nav-ic";ic.innerHTML=icons[key]||icons.label;
       a.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent=n.textContent.replace(/[↗↘↖↙]/g,"").trim();});a.prepend(ic);
       if(key===here||(here===""&&key==="index")||(here==="index"&&key==="index"))a.classList.add("active");
-      a.addEventListener("click",()=>{header.classList.remove("nav-open");btn.classList.remove("open");});
+      a.addEventListener("click",()=>{header.classList.remove("nav-open");btn.classList.remove("open");if(navEl)navEl.classList.remove("open");});
     });
   }
   const existing=document.querySelector(".cinematic-bg");
