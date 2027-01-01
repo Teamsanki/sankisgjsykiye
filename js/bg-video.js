@@ -153,6 +153,13 @@ document.addEventListener("DOMContentLoaded", () => {
   bar.innerHTML = items.map(([slug,label,path]) =>
     `<a href="${slug}.html" class="${page===slug?"active":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg><span>${label}</span></a>`).join("");
   document.body.appendChild(bar);
+  const toast = document.createElement("div"); toast.className = "scroll-toast";
+  toast.innerHTML = '<span class="st-hand">\u2190</span> Swipe for more pages <span class="st-hand">\u2192</span>';
+  document.body.appendChild(toast);
+  setTimeout(() => toast.classList.add("show"), 700);
+  const hide = () => toast.classList.remove("show");
+  setTimeout(hide, 5200);
+  bar.addEventListener("scroll", hide, {once:true});
 });
 
 /* PC sidebar default off, user on kare */
