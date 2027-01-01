@@ -196,3 +196,20 @@ document.addEventListener("DOMContentLoaded", () => {
     lb.addEventListener("click", () => lb.classList.remove("open"));
   }
 });
+
+/* BRUTAL pre-save button — Music page */
+document.addEventListener("DOMContentLoaded", () => {
+  if (!location.pathname.includes("music")) return;
+  const add = () => {
+    const box = document.querySelector("[data-upcoming] .upcoming-info") || document.querySelector("[data-upcoming]");
+    if (box && !box.querySelector(".presave-btn")) {
+      const a = document.createElement("a");
+      a.className = "btn glass-btn presave-btn";
+      a.href = "https://distrokid.com/hyperfollow/terasanki/brutal";
+      a.target = "_blank"; a.rel = "noopener"; a.textContent = "Pre-Save BRUTAL";
+      box.appendChild(a);
+    }
+    document.querySelectorAll("main .btn").forEach(b => b.classList.add("glass-btn"));
+  };
+  add(); setTimeout(add, 600); setTimeout(add, 1600);
+});
