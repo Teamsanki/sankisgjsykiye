@@ -945,3 +945,10 @@ body.cursor-beat .sanki-cursor-ring{scale:1}
   border:1px solid rgba(255,255,255,.44)!important;color:#fff!important;
   backdrop-filter:blur(16px) saturate(180%) brightness(1.1);-webkit-backdrop-filter:blur(16px) saturate(180%) brightness(1.1)}
 .red-glass-btn:hover{background:linear-gradient(150deg,rgba(255,255,255,.36),rgba(255,255,255,.10))!important}
+.glass-btn{white-space:nowrap}
+.glass-btn span:last-child{white-space:nowrap}
+@media(max-width:900px){
+  .glass-btn{padding:10px 14px;font-size:12.5px;letter-spacing:.04em;gap:7px}
+  .btn-ic{width:26px;height:26px;flex-basis:26px;border-radius:8px}
+  .btn-ic svg{width:15px;height:15px}
+}
