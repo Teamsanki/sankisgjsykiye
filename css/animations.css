@@ -683,3 +683,18 @@ font{background:none!important;box-shadow:none!important}
 .video-background{display:none!important}
 .lyrics-body p{margin:0 0 6px;font-size:18px}
 .lyrics-body p:first-of-type::first-letter{font-size:inherit;float:none;padding:0;color:inherit}
+.beat-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.beat-note{color:#9a9a9a;font-size:12.5px;margin:10px 0 0}
+.bargain-chat{position:fixed;right:16px;bottom:16px;z-index:140;width:min(340px,calc(100vw - 32px));display:none;flex-direction:column;
+  border-radius:22px;overflow:hidden;background:linear-gradient(160deg,rgba(30,30,36,.92),rgba(12,12,16,.94));
+  backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.28);box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.bargain-chat.open{display:flex}
+.bc-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.14)}
+.bc-head span{color:#aaa;font-size:12px;flex:1}
+.bc-close{background:none;border:0;color:#fff;font-size:16px;cursor:pointer}
+.bc-body{padding:14px;display:flex;flex-direction:column;gap:9px;max-height:300px;overflow-y:auto}
+.bc-msg{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);padding:10px 13px;border-radius:16px 16px 16px 4px;font-size:14px;line-height:1.55;max-width:88%}
+.bc-msg.me{align-self:flex-end;background:linear-gradient(120deg,#d82d32,#c9a56a);border-radius:16px 16px 4px 16px}
+.bc-quick{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid rgba(255,255,255,.14)}
+.bc-quick button{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:12.5px}
+@media(max-width:700px){.feed-grid .beat-card{margin-bottom:8px}}

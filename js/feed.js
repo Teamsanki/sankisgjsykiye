@@ -60,3 +60,31 @@ document.addEventListener("DOMContentLoaded", () => {
     document.head.appendChild(ld);
   }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const page = (location.pathname.split("/").pop() || "").replace(".html", "");
+  if (page !== "beats") return;
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const chat = document.createElement("div"); chat.className = "bargain-chat";
+  chat.innerHTML = `<div class="bc-head"><b>Rodax</b><span>Sanki Beats dost</span><button class="bc-close">✕</button></div>
+    <div class="bc-body"></div>
+    <div class="bc-quick"><button data-q="discount">Discount milega?</button><button data-q="student">Student hoon bhai</button><button data-q="final">Final price bata</button></div>`;
+  document.body.appendChild(chat);
+  const body = chat.querySelector(".bc-body");
+  let beat = {title:"", price:0}, round = 0;
+  const say = (t, me) => { const d = document.createElement("div"); d.className = "bc-msg" + (me ? " me" : ""); d.textContent = t; body.appendChild(d); body.scrollTop = body.scrollHeight; };
+  const openChat = (title, price) => {
+    beat = {title, price: Number(price) || 0}; round = 0; body.innerHTML = "";
+    chat.classList.add("open");
+    say("Bhai, " + title + (beat.price ? " ka price ₹" + beat.price + " hai." : " pasand aaya?") + " Full WAV + stems payment ke baad milenge. Bol, kya soch raha hai?");
+  };
+  document.querySelectorAll(".beat-bargain").forEach(b => b.addEventListener("click", () => openChat(b.dataset.title, b.dataset.price)));
+  chat.querySelector(".bc-close").addEventListener("click", () => chat.classList.remove("open"));
+  chat.querySelectorAll(".bc-quick button").forEach(b => b.addEventListener("click", () => {
+    say(b.textContent, true); round++;
+    if (!beat.price) { say("Bhai is beat ka price abhi set nahi hai. Sanki ko bol, jald aa jayega."); return; }
+    if (round === 1) say("Tere liye 5% off kar deta hoon — ₹" + Math.round(beat.price * 0.95) + ". Isse zyada mushkil hai bhai, beat mehnat se bana hai.");
+    else if (round === 2) say("Chal dost ke naate 10% off — ₹" + Math.round(beat.price * 0.90) + ". Code: SANKI10. Payment link par ye code likh ke bhej dena.");
+    else say("Bhai final hai — 15% se upar nahi ja sakta, Sanki ka nuksaan ho jayega. ₹" + Math.round(beat.price * 0.85) + " me done kar, code: SANKI15. Full WAV + stems turant milenge payment ke baad.");
+  }));
+});
