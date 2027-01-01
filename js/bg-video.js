@@ -192,3 +192,51 @@ document.addEventListener("DOMContentLoaded", () => {
     el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
   });
 });
+
+/* Cursor pro features */
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.innerWidth <= 900 || !window.matchMedia("(pointer:fine)").matches) return;
+  const cur = document.querySelector(".sanki-cursor");
+  if (cur) cur.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#ffcf3f" stroke-width="1.4" opacity=".55"/><path d="M10 16V7l7-1.4V14" stroke="#ffcf3f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="16" r="2.4" fill="#d82d32"/><circle cx="14.6" cy="14" r="2.4" fill="#d82d32"/><text x="12" y="21.5" text-anchor="middle" font-size="3.4" font-weight="800" fill="#fff" letter-spacing=".6">SANKI</text></svg>';
+  let last = 0;
+  document.addEventListener("mousemove", e => {
+    const now = Date.now(); if (now - last < 90) return; last = now;
+    const n = document.createElement("div"); n.className = "cursor-note"; n.textContent = "♪";
+    n.style.left = e.clientX + "px"; n.style.top = e.clientY + "px";
+    document.body.appendChild(n); setTimeout(() => n.remove(), 900);
+  });
+  document.addEventListener("click", e => {
+    const r = document.createElement("div"); r.className = "cursor-ripple";
+    r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px";
+    document.body.appendChild(r); setTimeout(() => r.remove(), 700);
+  });
+  document.querySelectorAll(".btn,button").forEach(el => {
+    el.addEventListener("mousemove", e => {
+      const b = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX - b.left - b.width/2) * .14}px,${(e.clientY - b.top - b.height/2) * .22}px)`;
+    });
+    el.addEventListener("mouseleave", () => el.style.transform = "");
+  });
+  document.querySelectorAll(".yt-thumb").forEach(el => {
+    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-play"));
+    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-play"));
+  });
+  document.querySelectorAll("h1,h2,.display").forEach(el => {
+    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-text"));
+    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-text"));
+  });
+  const ring = document.querySelector(".sanki-cursor-ring");
+  document.addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? scrollY / max : 0;
+    if (ring) ring.style.background = `conic-gradient(rgba(216,45,50,.35) ${p * 360}deg, transparent 0)`;
+  }, {passive:true});
+  let pulse = null;
+  window.addEventListener("beat-play", e => {
+    clearInterval(pulse);
+    const ms = 60000 / (e.detail.bpm || 90);
+    pulse = setInterval(() => { document.body.classList.add("cursor-beat");
+      setTimeout(() => document.body.classList.remove("cursor-beat"), 130); }, ms);
+  });
+  window.addEventListener("beat-stop", () => clearInterval(pulse));
+});

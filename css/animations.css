@@ -882,3 +882,14 @@ nav.drawer-nav.open a{transform:none;opacity:1}
   body.cursor-hover .sanki-cursor{width:34px;height:34px}
   body.cursor-hover .sanki-cursor-ring{width:52px;height:52px;border-color:rgba(255,90,90,.95)}
 }
+.cursor-note{position:fixed;z-index:997;pointer-events:none;color:#ffcf3f;font-size:15px;
+  text-shadow:0 0 10px rgba(216,45,50,.8);animation:noteFloat .9s ease-out forwards}
+@keyframes noteFloat{to{transform:translateY(-42px) rotate(18deg);opacity:0}}
+.cursor-ripple{position:fixed;z-index:997;width:14px;height:14px;margin:-7px;border-radius:50%;pointer-events:none;
+  border:2px solid rgba(255,207,63,.9);animation:ripple .7s ease-out forwards}
+@keyframes ripple{to{transform:scale(5.2);opacity:0;border-color:rgba(216,45,50,.1)}}
+body.cursor-play .sanki-cursor{width:58px;height:58px}
+body.cursor-text .sanki-cursor-ring{width:64px;height:64px;border-color:rgba(255,255,255,.9)}
+body.cursor-beat .sanki-cursor{transform-origin:center;scale:1.28}
+body.cursor-beat .sanki-cursor-ring{box-shadow:0 0 30px rgba(216,45,50,.85)}
+.btn,button{transition:transform .25s ease}

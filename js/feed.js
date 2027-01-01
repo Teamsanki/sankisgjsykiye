@@ -161,11 +161,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let audio = null, timer = null, playing = -1;
     document.querySelectorAll(".beat-play").forEach(btn => btn.addEventListener("click", () => {
       const i = Number(btn.dataset.i), b = beats[i];
-      if (playing === i && audio) { audio.pause(); btn.textContent = "▶"; playing = -1; return; }
+      if (playing === i && audio) { audio.pause(); window.dispatchEvent(new CustomEvent("beat-stop")); btn.textContent = "▶"; playing = -1; return; }
       if (audio) audio.pause(); clearTimeout(timer);
       document.querySelectorAll(".beat-play").forEach(x => x.textContent = "▶");
       const src = b.preview && (b.preview.startsWith("http") || b.preview.startsWith("data:")) ? b.preview : "assets/music/" + encodeURIComponent(b.preview || "");
-      audio = new Audio(src); audio.play().catch(() => {}); btn.textContent = "❚❚"; playing = i;
+      audio = new Audio(src); audio.play().catch(() => {}); window.dispatchEvent(new CustomEvent("beat-play",{detail:{bpm:Number(b.bpm)||90}})); btn.textContent = "❚❚"; playing = i;
       timer = setTimeout(() => { if (audio) audio.pause(); btn.textContent = "▶"; playing = -1; }, 30000);
     }));
   }
