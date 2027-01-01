@@ -925,3 +925,5 @@ body.lens-big .sanki-cursor-ring{scale:1.45}
 body.lens-big.cursor-beat .sanki-cursor-ring{scale:1.62}
 body.lens-big .sanki-cursor-ring{scale:1.75}
 body.cursor-beat .sanki-cursor-ring{scale:1}
+.sanki-cursor{overflow:visible}
+.sanki-cursor-ring{position:absolute;left:50%;top:50%;translate:-50% -50%}

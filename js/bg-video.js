@@ -181,12 +181,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const cur = document.createElement("div"); cur.className = "sanki-cursor";
   cur.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M9 18V5l12-2v13" stroke="#ffcf3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="#d82d32"/><circle cx="18" cy="16" r="3" fill="#d82d32"/></svg>';
   const ring = document.createElement("div"); ring.className = "sanki-cursor-ring";
-  document.body.append(cur, ring);
+  cur.appendChild(ring); document.body.appendChild(cur);
   let x = -100, y = -100, rx = -100, ry = -100;
   document.addEventListener("mousemove", e => { x = e.clientX; y = e.clientY;
-    cur.style.transform = `translate(${x - 4}px,${y - 4}px)`; ring.style.transform = `translate(${x - 21}px,${y - 21}px)`; });
-  (function loop(){ rx = x; ry = y;
-    ring.style.transform = `translate(${rx - 21}px,${ry - 21}px)`; requestAnimationFrame(loop); })();
+    cur.style.transform = `translate(${x - 4}px,${y - 4}px)`; });
+
   document.querySelectorAll("a,button,.yt-thumb,.beat-play").forEach(el => {
     el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
     el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
