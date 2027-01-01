@@ -727,3 +727,7 @@ body.secure-blur main,body.secure-blur .bargain-chat{filter:blur(22px) brightnes
   nav.drawer-nav a .nav-ic svg{width:18px;height:18px}
   nav.drawer-nav a.active{background:linear-gradient(120deg,rgba(255,90,90,.75),rgba(216,45,50,.55) 55%,rgba(255,190,110,.60));color:#fff}
 }
+
+/* Drawer buttons right se left ki taraf khulte hue */
+nav.drawer-nav a{transform:translateX(70px);opacity:0}
+nav.drawer-nav.open a{transform:none;opacity:1}
