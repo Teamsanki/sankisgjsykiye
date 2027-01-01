@@ -829,3 +829,13 @@ nav.drawer-nav.open a{transform:none;opacity:1}
   .header nav a .nav-ic svg{width:18px;height:18px}
   .header nav a.active{background:linear-gradient(120deg,rgba(255,90,90,.75),rgba(216,45,50,.55) 55%,rgba(255,190,110,.60));color:#fff}
 }
+
+@media(max-width:900px){
+  .floating-toggle,.nav-toggle{display:none!important}
+  nav.drawer-nav{display:none!important}
+  .app-bottom-bar{flex-wrap:nowrap;left:10px;right:10px;bottom:10px;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+  .app-bottom-bar a{flex:1;padding:7px 2px;font-size:10px;min-width:0}
+  .app-bottom-bar a svg{width:21px;height:21px}
+  .lang-fab{top:12px!important;right:14px!important;left:auto!important;bottom:auto!important;z-index:121}
+  .lang-menu{top:66px!important;right:14px!important;left:auto!important;bottom:auto!important}
+}
