@@ -282,3 +282,18 @@ document.addEventListener("DOMContentLoaded", () => {
   ["touchstart","click","scroll"].forEach(ev =>
     document.addEventListener(ev, kick, { passive: true, once: true }));
 });
+
+/* iPhone Safari autoplay fix: ek hi video, pehle mute phir play */
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.innerWidth > 900) return;
+  document.querySelectorAll("video.bg-blur").forEach(v => { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); });
+  document.querySelectorAll("video.bg-main,.cinematic-bg video").forEach(v => {
+    v.muted = true; v.defaultMuted = true; v.volume = 0;
+    v.setAttribute("muted",""); v.setAttribute("playsinline","");
+    v.setAttribute("webkit-playsinline",""); v.setAttribute("autoplay","");
+    v.removeAttribute("controls");
+    const go = () => { const p = v.play(); if (p) p.catch(() => setTimeout(go, 800)); };
+    if (v.readyState >= 2) go(); else v.addEventListener("canplay", go, { once: true });
+    setTimeout(go, 400);
+  });
+});
