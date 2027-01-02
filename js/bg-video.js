@@ -267,3 +267,18 @@ document.addEventListener("DOMContentLoaded", () => {
     el.addEventListener("mouseleave", () => document.body.classList.remove("lens-big"));
   });
 });
+
+/* Autoplay pakka: har page, bina play button */
+document.addEventListener("DOMContentLoaded", () => {
+  const kick = () => document.querySelectorAll("video").forEach(v => {
+    if (v.closest(".yt-player,.video-modal")) return;
+    v.muted = true; v.defaultMuted = true; v.loop = true;
+    v.setAttribute("muted",""); v.setAttribute("playsinline","");
+    v.setAttribute("webkit-playsinline",""); v.removeAttribute("controls");
+    v.disablePictureInPicture = true;
+    const p = v.play(); if (p) p.catch(() => {});
+  });
+  kick(); setTimeout(kick, 600); setTimeout(kick, 1600);
+  ["touchstart","click","scroll"].forEach(ev =>
+    document.addEventListener(ev, kick, { passive: true, once: true }));
+});

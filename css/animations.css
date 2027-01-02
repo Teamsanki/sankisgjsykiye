@@ -972,3 +972,5 @@ main .glass-btn{margin:6px 8px 6px 0}
 .bottom-bar a,.bottom-nav a,[class*="bottom"] a{white-space:nowrap}
 [class*="bottom"] a span{white-space:nowrap}
 @media(max-width:900px){[class*="bottom"] a{font-size:10.5px;letter-spacing:.02em}}
+video::-webkit-media-controls{display:none!important}
+video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
